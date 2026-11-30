@@ -1758,6 +1758,14 @@ public class Client {
             return client.requestResource("/payouts/set_destinations", body, "settings", PayoutSettingsMutation.class);
         }
 
+        public PayoutSettingsMutation setLimits(SetPayoutLimitsRequest request) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/set_limits", request, "settings", PayoutSettingsMutation.class);
+        }
+
+        public PayoutSettingsMutation setBTAgingSpec(SetPayoutBTAgingSpecRequest request) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/set_bt_aging_spec", request, "settings", PayoutSettingsMutation.class);
+        }
+
         /**
          * Retrieves current payout settings for your application (POST /payouts/settings).
          *

@@ -597,15 +597,17 @@ class ClientTest {
         assertTrue(payout.failure.retryable);
 
         var settings = mapper.readValue(
-                "{\"destinations\":{\"ghs\":\"fa_ghs\"},\"limits\":{\"amount\":{\"min\":{\"currency\":\"ghs\",\"value\":25000},\"max\":{\"currency\":\"ghs\",\"value\":9999999}}},\"schedule\":{\"aging_spec\":{\"abide\":\"strict\",\"public_id\":\"bt_aging_spec_168_hourly\",\"label\":\"Seven days\",\"t_plus\":\"168h\"},\"description\":\"Weekly payouts\",\"interval\":\"weekly\",\"name\":\"Weekly\",\"schedule_on\":\"monday\",\"type\":\"automatic\"}}",
+                "{\"destinations\":{\"ghs\":\"fa_ghs\"},\"limits\":{\"amount\":{\"ghs\":{\"min\":{\"value\":25000},\"max\":{\"value\":9999999}}}},\"schedule\":{\"aging_spec\":{\"abide\":\"strict\",\"public_id\":\"bt_aging_spec_168_hourly\",\"label\":\"Seven days\",\"t_plus\":\"168h\"},\"description\":\"Weekly payouts\",\"interval\":\"weekly\",\"name\":\"Weekly\",\"schedule_on\":\"monday\",\"type\":\"automatic\"}}",
                 com.inttegro.payouts.PayoutSettingsLookup.class
         );
         assertEquals("fa_ghs", settings.destinations.ghs);
         assertEquals("bt_aging_spec_168_hourly", settings.schedule.agingSpec.publicId);
-        assertEquals(Long.valueOf(25000), settings.limits.amount.min.value);
-        assertEquals(Long.valueOf(9999999), settings.limits.amount.max.value);
+        assertEquals(25000L, settings.limits.amount.ghs.min.value);
+        assertEquals(9999999L, settings.limits.amount.ghs.max.value);
         assertEquals("168h", settings.schedule.agingSpec.tPlus);
         assertEquals("{\"ghs\":\"fa_ghs\"}", mapper.writeValueAsString(com.inttegro.payouts.PayoutDestinations.ghs("fa_ghs")));
+        assertEquals("{\"limits\":{\"amount\":{\"ghs\":{\"min\":25000,\"max\":500000}}}}", mapper.writeValueAsString(new com.inttegro.payouts.SetPayoutLimitsRequest(new com.inttegro.payouts.PayoutLimitsInput(new com.inttegro.payouts.PayoutAmountLimitsInput(new com.inttegro.payouts.PayoutAmountRangeInput(25000, 500000))))));
+        assertEquals("{\"bt_aging_spec\":{\"id\":\"bt_aging_spec_48_hourly\"}}", mapper.writeValueAsString(new com.inttegro.payouts.SetPayoutBTAgingSpecRequest(new com.inttegro.payouts.PayoutBTAgingSpecSelection(com.inttegro.payouts.PayoutBTAgingSpecId.HOURLY_48))));
     }
 
     @Test
