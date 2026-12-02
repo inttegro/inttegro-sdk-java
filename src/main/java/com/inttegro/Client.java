@@ -76,7 +76,7 @@ import java.util.UUID;
      * Thread safety: immutable after construction; share freely across goroutines/threads.
      */
 public class Client {
-    public static final String VERSION = "12.0.0";
+    public static final String VERSION = "12.1.0";
 
     private static final String DEFAULT_BASE_URL = "https://api.inttegro.com";
     private static final String USER_AGENT = "inttegro-sdk-java/" + VERSION;
@@ -1756,6 +1756,40 @@ public class Client {
             Map<String, Object> body = new HashMap<>();
             body.put("destinations", destinations);
             return client.requestResource("/payouts/set_destinations", body, "settings", PayoutSettingsMutation.class);
+        }
+
+		/**
+		 * Updates the inclusive payout amount range for GHS (POST /payouts/set_limits).
+		 *
+		 * <p>Amounts are integral minor units, so {@code 25000} represents GHS 250.00.
+		 * The minimum must not exceed the maximum, and both values must be permitted by
+		 * the application's operating policy.</p>
+		 *
+		 * @param request typed currency-specific payout limits to apply
+		 * @return effective payout settings after the update
+		 * @throws IOException if network communication fails
+		 * @throws InterruptedException if the request is interrupted
+		 * @throws ApiException if the request is rejected by the API
+		 */
+        public PayoutSettingsMutation setLimits(SetPayoutLimitsRequest request) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/set_limits", request, "settings", PayoutSettingsMutation.class);
+        }
+
+		/**
+		 * Selects when balance transactions become eligible for future payouts
+		 * (POST /payouts/set_bt_aging_spec).
+		 *
+		 * <p>The selected rule must be permitted by the application's operating policy.
+		 * Changing the rule does not rewrite payouts that have already been created.</p>
+		 *
+		 * @param request canonical balance-transaction aging rule to apply
+		 * @return effective payout settings after the update
+		 * @throws IOException if network communication fails
+		 * @throws InterruptedException if the request is interrupted
+		 * @throws ApiException if the request is rejected by the API
+		 */
+        public PayoutSettingsMutation setBTAgingSpec(SetPayoutBTAgingSpecRequest request) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/set_bt_aging_spec", request, "settings", PayoutSettingsMutation.class);
         }
 
         /**
