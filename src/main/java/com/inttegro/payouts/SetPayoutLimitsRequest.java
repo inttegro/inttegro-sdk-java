@@ -1,7 +1,8 @@
 package com.inttegro.payouts;
 
-/** Complete request for setting payout limits. */
+/** Request for updating the application's payout amount limits. */
 public final class SetPayoutLimitsRequest {
+    /** Payout limit values to apply. */
     public PayoutLimitsInput limits;
     public SetPayoutLimitsRequest() {}
     public SetPayoutLimitsRequest(PayoutLimitsInput limits) { this.limits = limits; }
