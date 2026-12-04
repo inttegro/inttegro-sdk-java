@@ -19,6 +19,7 @@ import com.inttegro.keys.*;
 import com.inttegro.messages.*;
 import com.inttegro.money.*;
 import com.inttegro.otp.*;
+import com.inttegro.offers.*;
 import com.inttegro.orders.*;
 import com.inttegro.payments.*;
 import com.inttegro.paymentmethods.*;
@@ -109,6 +110,9 @@ public class Client {
     public final CustomersClient customers;
     public final ProductsClient products;
     public final PricesClient prices;
+    public final CouponsClient coupons;
+    public final DiscountsClient discounts;
+    public final PromotionsClient promotions;
     public final SpecClient spec;
     public final AppsClient apps;
     public final ChildrenPoliciesClient childrenPolicies;
@@ -221,6 +225,9 @@ public class Client {
         this.customers = new CustomersClient(this);
         this.products = new ProductsClient(this);
         this.prices = new PricesClient(this);
+        this.coupons = new CouponsClient(this);
+        this.discounts = new DiscountsClient(this);
+        this.promotions = new PromotionsClient(this);
         this.spec = new SpecClient(this);
         this.apps = new AppsClient(this);
         this.childrenPolicies = new ChildrenPoliciesClient(this);
@@ -319,6 +326,9 @@ public class Client {
     public MessageTemplatesClient messageTemplates() { return messageTemplates; }
     public CustomersClient customers() { return customers; }
     public PricesClient prices() { return prices; }
+    public CouponsClient coupons() { return coupons; }
+    public DiscountsClient discounts() { return discounts; }
+    public PromotionsClient promotions() { return promotions; }
     public ProductsClient products() { return products; }
     public PurchaseIntentsClient purchaseIntents() { return purchaseIntents; }
 
@@ -2228,6 +2238,100 @@ public class Client {
 
         public PricePage page(PagePricesParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/prices/page", params, "page", PricePage.class);
+        }
+    }
+
+    public static class CouponsClient {
+        private final Client client;
+
+        public CouponsClient(Client client) { this.client = client; }
+
+        public Coupon create(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/coupons/create", params, "coupon", Coupon.class);
+        }
+
+        public Coupon lookup(String couponId) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/coupons/lookup", Map.of("coupon_id", couponId), "coupon", Coupon.class);
+        }
+
+        public Coupon update(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/coupons/update", params, "coupon", Coupon.class);
+        }
+
+        public CouponPage page(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/coupons/page", params, "page", CouponPage.class);
+        }
+
+        public Coupon archive(String couponId) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/coupons/archive", Map.of("coupon_id", couponId), "coupon", Coupon.class);
+        }
+    }
+
+    public static class DiscountsClient {
+        private final Client client;
+
+        public DiscountsClient(Client client) { this.client = client; }
+
+        public Discount create(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/discounts/create", params, "discount", Discount.class);
+        }
+
+        public Discount lookup(String discountId) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/discounts/lookup", Map.of("discount_id", discountId), "discount", Discount.class);
+        }
+
+        public Discount update(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/discounts/update", params, "discount", Discount.class);
+        }
+
+        public DiscountPage page(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/discounts/page", params, "page", DiscountPage.class);
+        }
+
+        public Discount archive(String discountId) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/discounts/archive", Map.of("discount_id", discountId), "discount", Discount.class);
+        }
+    }
+
+    public static class PromotionsClient {
+        private final Client client;
+
+        public PromotionsClient(Client client) { this.client = client; }
+
+        public Promotion create(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/promos/create", params, "promo", Promotion.class);
+        }
+
+        public Promotion lookup(String promoId) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/promos/lookup", Map.of("promo_id", promoId), "promo", Promotion.class);
+        }
+
+        public Promotion update(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/promos/update", params, "promo", Promotion.class);
+        }
+
+        public PromotionPage page(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/promos/page", params, "page", PromotionPage.class);
+        }
+
+        public Promotion activate(String promoId) throws IOException, InterruptedException, ApiException {
+            return action("/promos/activate", promoId);
+        }
+
+        public Promotion deactivate(String promoId) throws IOException, InterruptedException, ApiException {
+            return action("/promos/deactivate", promoId);
+        }
+
+        public Promotion adjustSchedule(Map<String, Object> params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/promos/adjust_schedule", params, "promo", Promotion.class);
+        }
+
+        public Promotion archive(String promoId) throws IOException, InterruptedException, ApiException {
+            return action("/promos/archive", promoId);
+        }
+
+        private Promotion action(String path, String promoId) throws IOException, InterruptedException, ApiException {
+            return client.requestResource(path, Map.of("promo_id", promoId), "promo", Promotion.class);
         }
     }
 
