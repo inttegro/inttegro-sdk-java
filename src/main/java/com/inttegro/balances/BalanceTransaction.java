@@ -12,7 +12,7 @@ public class BalanceTransaction {
     @JsonProperty("refund_id") public String refundId;
     @JsonProperty("payout_id") public String payoutId;
     @JsonProperty("order_id") public String orderId;
-    public Amount amount;
+    public BalanceTransactionAmount amount;
     public List<BalanceTransactionAllocation> allocations;
     @JsonProperty("available_amount") public Amount availableAmount;
     @JsonProperty("pending_amount") public Amount pendingAmount;
@@ -25,8 +25,6 @@ public class BalanceTransaction {
     @Deprecated
     @JsonProperty("paid_at") public OffsetDateTime paidAt;
     @JsonProperty("created_at") public OffsetDateTime createdAt;
-    @JsonProperty("payout_configuration") public PayoutConfiguration payoutConfiguration;
-
     public String sourceId() {
         if (type == BalanceTransactionType.PAYMENT && paymentId != null && !paymentId.isBlank() && refundId == null) {
             return paymentId;

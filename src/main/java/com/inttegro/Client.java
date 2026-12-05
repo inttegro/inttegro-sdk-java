@@ -1942,7 +1942,10 @@ public class Client {
          * @throws ApiException if invalid pagination parameters (400) or unauthorized (401)
          */
         public BalanceTransactionPage page(BalanceTransactionPageParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/balance_transactions/page", params, "page", BalanceTransactionPage.class);
+            BalanceTransactionPageParams normalized = params == null
+                ? BalanceTransactionPageParams.builder().build()
+                : params.withDefaults();
+            return client.requestResource("/balance_transactions/page", normalized, "page", BalanceTransactionPage.class);
         }
 
         public BalanceTransaction lookup(String transactionId) throws IOException, InterruptedException, ApiException {
