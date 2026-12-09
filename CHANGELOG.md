@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 13.0.0 - 2026-12-09
+
+- Breaking: dropped redundant package type prefixes across generated models and params.
+- Breaking: aligned balance-transaction models to the public contract, including payment amount partitions.
+
 ## 12.2.0 - 2026-12-04
 
 - Added typed coupon, discount, and promotion resources covering their complete

@@ -20,7 +20,7 @@ import com.inttegro.money.AmountParams;
 import com.inttegro.money.Currency;
 import com.inttegro.orders.*;
 import com.inttegro.paymentmethods.MobileMoneyNetwork;
-import com.inttegro.prices.PriceParams;
+import com.inttegro.prices.Params;
 import com.inttegro.products.*;
 import com.inttegro.purchaseintents.*;
 import com.inttegro.refunds.*;
@@ -103,9 +103,9 @@ class ClientTest {
 
         Client client = new Client("sk_test_123", baseUrl, null);
         ApiResponse<Order> response = client.orders().createWithResponse(
-                OrderCreateParams.builder()
+                com.inttegro.orders.CreateParams.builder()
                         .customerId("cu_123")
-                        .lineItem(OrderLineItemParams.builder().type(LineItemType.PRODUCT).build())
+                        .lineItem(LineItemParams.builder().type(LineItemType.PRODUCT).build())
                         .build()
         );
 
@@ -413,14 +413,14 @@ class ClientTest {
         assertEquals("Tea House Ltd", intent.merchant.organizationName);
         assertEquals(1024.0, intent.product.dimensions.digital.bytes);
         assertEquals("or_123", intent.usage.order.id);
-        assertEquals(PurchaseIntentStatus.ACTIVE, intent.status);
+        assertEquals(com.inttegro.purchaseintents.Status.ACTIVE, intent.status);
         assertEquals("Support this cause", intent.presentation.buyPage.text.checkoutSectionTitle);
 
-        CreatePurchaseIntentParams create = CreatePurchaseIntentParams.builder()
-                .quantity(new PurchaseIntentQuantity())
-                .presentation(PurchaseIntentPresentation.builder()
-                        .buyPage(PurchaseIntentBuyPagePresentation.builder()
-                                .text(PurchaseIntentBuyPageText.builder()
+        com.inttegro.purchaseintents.CreateParams create = com.inttegro.purchaseintents.CreateParams.builder()
+                .quantity(new Quantity())
+                .presentation(Presentation.builder()
+                        .buyPage(BuyPagePresentation.builder()
+                                .text(BuyPageText.builder()
                                         .amountFieldLabel("Your contribution")
                                         .build())
                                 .build())
@@ -461,13 +461,15 @@ class ClientTest {
     void balanceTransactionsDeserializeSemanticSourcesAndOrderEmbedding() throws Exception {
         ObjectMapper mapper = mapper();
         BalanceTransaction payment = mapper.readValue(
-		"{\"id\":\"bt_payment\",\"type\":\"payment\",\"payment_id\":\"py_123\",\"order_id\":\"or_123\",\"amount\":{\"currency\":\"ghs\",\"value\":2500},\"available_amount\":{\"currency\":\"ghs\",\"value\":1500},\"pending_amount\":{\"currency\":\"ghs\",\"value\":1000},\"spent_amount\":{\"currency\":\"ghs\",\"value\":0},\"allocations\":[{\"id\":\"bta_123\",\"type\":\"payout\",\"status\":\"pending\",\"payout\":{\"id\":\"po_123\",\"amount\":{\"currency\":\"ghs\",\"value\":1000}},\"created_at\":\"2026-08-31T12:01:00Z\",\"updated_at\":\"2026-08-31T12:01:00Z\"}],\"created_at\":\"2026-08-31T12:00:00Z\"}",
+		"{\"id\":\"bt_payment\",\"type\":\"payment\",\"payment_id\":\"py_123\",\"order_id\":\"or_123\",\"amount\":{\"currency\":\"ghs\",\"value\":2500,\"available\":1500,\"pending\":1000,\"spent\":0},\"available_amount\":{\"currency\":\"ghs\",\"value\":1500},\"pending_amount\":{\"currency\":\"ghs\",\"value\":1000},\"spent_amount\":{\"currency\":\"ghs\",\"value\":0},\"allocations\":[{\"id\":\"bta_123\",\"type\":\"payout\",\"status\":\"pending\",\"payout\":{\"id\":\"po_123\",\"amount\":{\"currency\":\"ghs\",\"value\":1000}},\"created_at\":\"2026-08-31T12:01:00Z\",\"updated_at\":\"2026-08-31T12:01:00Z\"}],\"created_at\":\"2026-08-31T12:00:00Z\"}",
                 BalanceTransaction.class
         );
         assertEquals(BalanceTransactionType.PAYMENT, payment.type);
         assertEquals("py_123", payment.sourceId());
         assertNull(payment.refundId);
         assertEquals(2500L, payment.amount.value);
+	assertEquals(1500L, payment.amount.available);
+	assertEquals(0L, payment.amount.spent);
 	assertEquals(1500L, payment.availableAmount.value);
 	assertEquals(BalanceTransactionAllocationType.PAYOUT, payment.allocations.get(0).type);
 	assertEquals(BalanceTransactionAllocationStatus.PENDING, payment.allocations.get(0).status);
@@ -489,11 +491,35 @@ class ClientTest {
     }
 
     @Test
+    void balanceTransactionPageSendsRequiredPaginationKeys() throws Exception {
+        List<JsonNode> requestBodies = new ArrayList<>();
+        server.createContext("/balance_transactions/page", exchange -> {
+            requestBodies.add(mapper().readTree(exchange.getRequestBody()));
+            new JsonHandler(200, "{\"page\":{\"number\":1,\"size\":0,\"transactions\":[]}}")
+                    .handle(exchange);
+        });
+        server.start();
+
+        Client client = new Client("sk_test_123", baseUrl, null);
+        client.balanceTransactions().page(null);
+        client.balanceTransactions().page(BalanceTransactionPageParams.builder().pageSize(256).build());
+        client.balanceTransactions().page(BalanceTransactionPageParams.builder().pageNumber(0).build());
+        client.balanceTransactions().page(
+                BalanceTransactionPageParams.builder().pageNumber(7).pageSize(64).build()
+        );
+
+        assertEquals(mapper().readTree("{\"page_number\":1,\"page_size\":20}"), requestBodies.get(0));
+        assertEquals(mapper().readTree("{\"page_number\":1,\"page_size\":256}"), requestBodies.get(1));
+        assertEquals(mapper().readTree("{\"page_number\":0,\"page_size\":20}"), requestBodies.get(2));
+        assertEquals(mapper().readTree("{\"page_number\":7,\"page_size\":64}"), requestBodies.get(3));
+    }
+
+    @Test
     void createCatalogPriceSerializesNestedAmount() throws Exception {
         ObjectMapper mapper = mapper();
         var params = com.inttegro.prices.CatalogPriceParams.builder()
                 .productId("prod_123")
-                .type(com.inttegro.prices.PriceType.FIXED_AMOUNT)
+                .type(com.inttegro.prices.Type.FIXED_AMOUNT)
                 .fixedAmount(AmountParams.of(Currency.GHS, 2500))
                 .build();
 
@@ -502,9 +528,9 @@ class ClientTest {
         assertEquals("ghs", body.get("fixed_amount").get("currency").asText());
         assertEquals(2500L, body.get("fixed_amount").get("value").asLong());
         assertFalse(body.has("amount"));
-        var productPrice = com.inttegro.products.AddProductPriceParams.builder()
+        var productPrice = com.inttegro.products.AddPriceParams.builder()
                 .productId("prod_123")
-                .type(com.inttegro.prices.PriceType.FIXED_AMOUNT)
+                .type(com.inttegro.prices.Type.FIXED_AMOUNT)
                 .fixedAmount(AmountParams.of(Currency.GHS, 2500))
                 .build();
         var productPriceBody = mapper.valueToTree(productPrice);
@@ -513,7 +539,7 @@ class ClientTest {
         assertFalse(body.has("currency"));
         assertEquals(
                 "{\"currency\":\"ghs\",\"value\":3005}",
-                mapper.writeValueAsString(PriceParams.of(Currency.GHS, 3005))
+                mapper.writeValueAsString(Params.of(Currency.GHS, 3005))
         );
         var catalogPrice = mapper.readValue(
                 "{\"id\":\"pr_123\",\"active\":true,\"type\":\"fixed_amount\",\"fixed_amount\":{\"currency\":\"ghs\",\"value\":3005},\"product_id\":\"prod_123\",\"created_at\":\"2026-09-02T12:00:00Z\"}",
@@ -522,7 +548,7 @@ class ClientTest {
         assertEquals("prod_123", catalogPrice.productId);
         assertEquals(3005L, catalogPrice.fixedAmount.value);
         assertEquals(OffsetDateTime.parse("2026-09-02T12:00:00Z"), catalogPrice.createdAt);
-        UpdatePurchaseIntentParams updateIntent = new UpdatePurchaseIntentParams();
+        com.inttegro.purchaseintents.UpdateParams updateIntent = new com.inttegro.purchaseintents.UpdateParams();
         updateIntent.expiresAt = OffsetDateTime.parse("2026-10-01T12:00:00Z");
         assertTrue(mapper.writeValueAsString(updateIntent).contains("\"expires_at\":\"2026-10-01T12:00:00Z\""));
         assertEquals("\"mtn\"", mapper.writeValueAsString(MobileMoneyNetwork.MTN));
@@ -540,7 +566,7 @@ class ClientTest {
                 .build();
         var selectedParams = com.inttegro.prices.CatalogPriceParams.builder()
                 .productId("prod_donation")
-                .type(com.inttegro.prices.PriceType.CUSTOMER_SELECTED_AMOUNT)
+                .type(com.inttegro.prices.Type.CUSTOMER_SELECTED_AMOUNT)
                 .customerSelectedAmount(selectedDefinition)
                 .build();
         var selectedBody = mapper.valueToTree(selectedParams);
@@ -575,7 +601,7 @@ class ClientTest {
         Client client = new Client("sk_test_123", baseUrl, null);
         var resp = client.payouts().cancel("po_123");
         assertEquals("po_123", resp.id);
-        assertEquals(com.inttegro.payouts.PayoutStatus.CANCELED, resp.status);
+        assertEquals(com.inttegro.payouts.Status.CANCELED, resp.status);
     }
 
     @Test
@@ -588,26 +614,26 @@ class ClientTest {
         assertEquals("bt_123", payout.balanceTransactions.get(0).id);
         assertEquals(Long.valueOf(20000), payout.balanceTransactions.get(0).amount.value);
         assertEquals(Long.valueOf(12500), payout.balanceTransactions.get(0).allocatedAmount.value);
-        assertEquals(com.inttegro.payouts.PayoutBalanceTransactionStatus.RESERVED, payout.balanceTransactions.get(0).status);
+        assertEquals(com.inttegro.payouts.BalanceTransactionStatus.RESERVED, payout.balanceTransactions.get(0).status);
         assertEquals("weekly", payout.customData.get("batch"));
         assertEquals("temporarily_unavailable", payout.error.type);
         assertEquals(OffsetDateTime.parse("2026-09-14T09:05:00Z"), payout.failedAt);
-        assertEquals(com.inttegro.payouts.PayoutStatus.FAILED, payout.status);
-        assertEquals(com.inttegro.payouts.PayoutFailureReason.TEMPORARILY_UNAVAILABLE, payout.failure.reason);
+        assertEquals(com.inttegro.payouts.Status.FAILED, payout.status);
+        assertEquals(com.inttegro.payouts.FailureReason.TEMPORARILY_UNAVAILABLE, payout.failure.reason);
         assertTrue(payout.failure.retryable);
 
         var settings = mapper.readValue(
                 "{\"destinations\":{\"ghs\":\"fa_ghs\"},\"limits\":{\"amount\":{\"ghs\":{\"min\":{\"value\":25000},\"max\":{\"value\":9999999}}}},\"schedule\":{\"aging_spec\":{\"abide\":\"strict\",\"public_id\":\"bt_aging_spec_168_hourly\",\"label\":\"Seven days\",\"t_plus\":\"168h\"},\"description\":\"Weekly payouts\",\"interval\":\"weekly\",\"name\":\"Weekly\",\"schedule_on\":\"monday\",\"type\":\"automatic\"}}",
-                com.inttegro.payouts.PayoutSettingsLookup.class
+                com.inttegro.payouts.SettingsLookup.class
         );
         assertEquals("fa_ghs", settings.destinations.ghs);
         assertEquals("bt_aging_spec_168_hourly", settings.schedule.agingSpec.publicId);
         assertEquals(25000L, settings.limits.amount.ghs.min.value);
         assertEquals(9999999L, settings.limits.amount.ghs.max.value);
         assertEquals("168h", settings.schedule.agingSpec.tPlus);
-        assertEquals("{\"ghs\":\"fa_ghs\"}", mapper.writeValueAsString(com.inttegro.payouts.PayoutDestinations.ghs("fa_ghs")));
-        assertEquals("{\"limits\":{\"amount\":{\"ghs\":{\"min\":25000,\"max\":500000}}}}", mapper.writeValueAsString(new com.inttegro.payouts.SetPayoutLimitsRequest(new com.inttegro.payouts.PayoutLimitsInput(new com.inttegro.payouts.PayoutAmountLimitsInput(new com.inttegro.payouts.PayoutAmountRangeInput(25000, 500000))))));
-        assertEquals("{\"bt_aging_spec\":{\"id\":\"bt_aging_spec_48_hourly\"}}", mapper.writeValueAsString(new com.inttegro.payouts.SetPayoutBTAgingSpecRequest(new com.inttegro.payouts.PayoutBTAgingSpecSelection(com.inttegro.payouts.PayoutBTAgingSpecId.HOURLY_48))));
+        assertEquals("{\"ghs\":\"fa_ghs\"}", mapper.writeValueAsString(com.inttegro.payouts.Destinations.ghs("fa_ghs")));
+        assertEquals("{\"limits\":{\"amount\":{\"ghs\":{\"min\":25000,\"max\":500000}}}}", mapper.writeValueAsString(new com.inttegro.payouts.SetLimitsRequest(new com.inttegro.payouts.LimitsInput(new com.inttegro.payouts.AmountLimitsInput(new com.inttegro.payouts.AmountRangeInput(25000, 500000))))));
+        assertEquals("{\"bt_aging_spec\":{\"id\":\"bt_aging_spec_48_hourly\"}}", mapper.writeValueAsString(new com.inttegro.payouts.SetBTAgingSpecRequest(new com.inttegro.payouts.BTAgingSpecSelection(com.inttegro.payouts.BTAgingSpecId.HOURLY_48))));
     }
 
     @Test
@@ -615,11 +641,11 @@ class ClientTest {
         ObjectMapper mapper = mapper();
         var children = mapper.readValue(
                 "{\"id\":\"bt_aging_spec_immediate\",\"t_plus\":\"0h\"}",
-                com.inttegro.childrenpolicies.ChildrenPolicyCapabilities.BTAgingSpec.class
+                com.inttegro.childrenpolicies.Capabilities.BTAgingSpec.class
         );
         var operating = mapper.readValue(
                 "{\"id\":\"bt_aging_spec_168_hourly\",\"t_plus\":\"168h\"}",
-                com.inttegro.operatingpolicies.OperatingPolicyCapabilities.BTAgingSpec.class
+                com.inttegro.operatingpolicies.Capabilities.BTAgingSpec.class
         );
 
         assertEquals("bt_aging_spec_immediate", children.id());
@@ -643,38 +669,38 @@ class ClientTest {
         server.start();
 
         Client client = new Client("sk_test_123", baseUrl, null);
-        CreateRefundParams params = CreateRefundParams.builder()
+        com.inttegro.refunds.CreateParams params = com.inttegro.refunds.CreateParams.builder()
                 .orderId("or_0123456789abcdefghijklmnopqrstuvwxyzABCD")
-                .reason(RefundReason.ITEM_RETURNED)
+                .reason(Reason.ITEM_RETURNED)
                 .reasonDetails("Returned unopened")
                 .reference("RETURN-2026-0001")
                 .requestMeta(RequestMeta.withIdempotencyKey("refund_contract_001"))
-                .lineItem(CreateRefundLineItem.builder()
+                .lineItem(CreateLineItem.builder()
                         .orderLineItemId("oli_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN")
                         .refundAmount(AmountParams.of(Currency.GHS, 2500))
-                        .reason(RefundReason.ITEM_NOT_AS_DESCRIBED)
+                        .reason(Reason.ITEM_NOT_AS_DESCRIBED)
                         .reasonDetails("Wrong size")
                         .build())
                 .build();
 
         Refund canonical = client.refunds().create(params);
-        Refund canceled = client.refunds().cancel(CancelRefundParams.builder()
+        Refund canceled = client.refunds().cancel(com.inttegro.refunds.CancelParams.builder()
                 .refundId("rf_1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcd")
                 .reason("Customer no longer wants the refund")
                 .build());
         Refund lookedUp = client.refunds().lookup("rf_1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcd");
-        RefundPage page = client.refunds().page(RefundPageParams.builder().pageNumber(1).build());
+        com.inttegro.refunds.Page page = client.refunds().page(com.inttegro.refunds.PageParams.builder().pageNumber(1).build());
 
         assertEquals("rf_1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcd", canonical.id);
-        assertEquals(RefundStatus.PENDING, canonical.status);
-        RefundPaymentMethodSettlement settlement = assertInstanceOf(RefundPaymentMethodSettlement.class, canonical.settlement);
-        RefundSettlementMobileMoneyPaymentMethod method = assertInstanceOf(RefundSettlementMobileMoneyPaymentMethod.class, settlement.paymentMethod);
+        assertEquals(com.inttegro.refunds.Status.PENDING, canonical.status);
+        PaymentMethodSettlement settlement = assertInstanceOf(PaymentMethodSettlement.class, canonical.settlement);
+        SettlementMobileMoneyPaymentMethod method = assertInstanceOf(SettlementMobileMoneyPaymentMethod.class, settlement.paymentMethod);
         assertEquals("****7831", method.mobileMoney.accountNumber);
-        RefundProductOrderLineItem lineItem = assertInstanceOf(RefundProductOrderLineItem.class, canonical.lineItems.get(0).orderLineItem);
+        ProductOrderLineItem lineItem = assertInstanceOf(ProductOrderLineItem.class, canonical.lineItems.get(0).orderLineItem);
         assertEquals(2, lineItem.quantity);
         assertEquals("prod_123", lineItem.product.id);
         assertEquals(2500L, canonical.total.value);
-        assertEquals(RefundStatus.CANCELED, canceled.status);
+        assertEquals(com.inttegro.refunds.Status.CANCELED, canceled.status);
         assertEquals("Customer no longer wants the refund", mapper.readTree(cancelBody.get()).get("reason").asText());
         assertEquals(canonical.id, lookedUp.id);
         assertEquals(0, page.size);
@@ -693,12 +719,12 @@ class ClientTest {
 
         Client client = new Client("sk_test_123", baseUrl, null);
         App created = client.apps().create(
-                CreateAppParams.builder().name("My App").build()
+                com.inttegro.apps.CreateParams.builder().name("My App").build()
         );
         App lookedUp = client.apps().lookup();
-        AppCapabilities capabilities = client.apps().capabilities();
+        Capabilities capabilities = client.apps().capabilities();
         App updated = client.apps().update(
-                UpdateAppParams.builder().alias("my-app").build()
+                com.inttegro.apps.UpdateParams.builder().alias("my-app").build()
         );
 
         assertEquals("app_123", created.id);
@@ -717,16 +743,16 @@ class ClientTest {
 
         Client client = new Client("sk_test_123", baseUrl, null);
 
-        OrderDocumentDeliveryResult invoice = client.orders().sendInvoice(
-                OrderSendInvoiceParams.builder()
+        DocumentDeliveryResult invoice = client.orders().sendInvoice(
+                SendInvoiceParams.builder()
                         .orderId("or_123")
                         .build()
         );
         assertEquals("or_123", invoice.order.id);
         assertEquals("https://pages.inttegro.com/invoices/or_123", invoice.delivery.documentUrl);
 
-        OrderDocumentDeliveryResult receipt = client.orders().sendReceipt(
-                OrderSendReceiptParams.builder()
+        DocumentDeliveryResult receipt = client.orders().sendReceipt(
+                SendReceiptParams.builder()
                         .orderId("or_123")
                         .build()
         );
@@ -748,7 +774,7 @@ class ClientTest {
         Client client = new Client("sk_test_123", baseUrl, null);
 
         Order order = client.orders().lookup("or_123");
-        OrderPage page = client.orders().page(OrderPageParams.builder().pageSize(1).build());
+        com.inttegro.orders.Page page = client.orders().page(com.inttegro.orders.PageParams.builder().pageSize(1).build());
 
         assertEquals("or_123", order.id);
         assertEquals("or_123", page.orders.get(0).id);
@@ -792,11 +818,11 @@ class ClientTest {
         server.start();
 
         Client client = new Client("sk_test_123", baseUrl, null);
-        MessageTemplateSmsContent sms = new MessageTemplateSmsContent();
+        SmsContent sms = new SmsContent();
         sms.messageTemplate = "Welcome {{name}}";
-        CreateMessageTemplateParams params = new CreateMessageTemplateParams();
+        com.inttegro.messages.CreateParams params = new com.inttegro.messages.CreateParams();
         params.name = "welcome_sms";
-        params.channel = MessageTemplateChannel.SMS;
+        params.channel = Channel.SMS;
         params.purpose = "marketing";
         params.sms = sms;
         client.messageTemplates().create(params);
@@ -822,14 +848,14 @@ class ClientTest {
 
         Client client = new Client("sk_test_123", baseUrl, null);
 
-        CreateProductParams create = new CreateProductParams();
-        create.type = ProductType.PHYSICAL;
+        com.inttegro.products.CreateParams create = new com.inttegro.products.CreateParams();
+        create.type = Type.PHYSICAL;
         create.name = "T-Shirt";
         assertEquals("prod_123", client.products().create(create).id);
 
-        AddProductPriceParams add = new AddProductPriceParams();
+        AddPriceParams add = new AddPriceParams();
         add.productId = "prod_123";
-        add.type = com.inttegro.prices.PriceType.FIXED_AMOUNT;
+        add.type = com.inttegro.prices.Type.FIXED_AMOUNT;
         add.fixedAmount = AmountParams.of(Currency.GHS, 5000);
         add.setAsDefault = true;
         assertEquals("pr_123", client.products().addPrice(add).id);
@@ -840,12 +866,12 @@ class ClientTest {
         assertEquals("prod_123", client.products().setDefaultUnitPrice(setDefault).id);
 
         assertEquals("prod_123", client.products().lookup("prod_123").id);
-        assertEquals("prod_123", client.products().update(new UpdateProductParams()).id);
+        assertEquals("prod_123", client.products().update(new com.inttegro.products.UpdateParams()).id);
         assertEquals("prod_123", client.products().publish("prod_123").id);
         assertEquals("prod_123", client.products().unpublish("prod_123").id);
         assertEquals("prod_123", client.products().archive("prod_123").id);
 
-        PageProductsParams page = new PageProductsParams();
+        com.inttegro.products.PageParams page = new com.inttegro.products.PageParams();
         page.pageNumber = 1;
         page.pageSize = 20;
         assertEquals(1, client.products().page(page).number);

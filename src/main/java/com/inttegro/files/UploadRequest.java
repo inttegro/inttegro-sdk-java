@@ -14,7 +14,7 @@ public final class UploadRequest {
     @JsonProperty("created_at") public OffsetDateTime createdAt;
     @JsonProperty("canceled_at") public OffsetDateTime canceledAt;
     @JsonProperty("custom_data") public CustomData customData;
-    public FileMetadata metadata;
+    public Metadata metadata;
     public UploadConstraints constraints;
     public UploadDisplay display;
     public UploadAttempts attempts;

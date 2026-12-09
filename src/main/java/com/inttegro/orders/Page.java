@@ -1,22 +1,10 @@
 package com.inttegro.orders;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.inttegro.customers.Address;
-import com.inttegro.customers.BillingDetails;
-import com.inttegro.customers.CustomerData;
-import com.inttegro.customers.Shipping;
-import com.inttegro.paymentmethods.PaymentMethod;
-import com.inttegro.refunds.Refund;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.function.Consumer;
 
-public class Page<T> {
+/** A page of complete orders. */
+public class Page {
     public Integer number;
     public Integer size;
-    public List<T> orders;
-    public List<T> payouts;
-    public List<T> transactions;
+    public List<Order> orders;
 }

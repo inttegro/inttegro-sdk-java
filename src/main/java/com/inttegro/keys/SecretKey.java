@@ -8,14 +8,14 @@ public class SecretKey {
     public String id;
     public String label;
     @JsonProperty("token_type")
-    public SecretKeyTokenType tokenType;
+    public TokenType tokenType;
     @JsonProperty("issued_at")
     public OffsetDateTime issuedAt;
     @JsonProperty("updated_at")
     public OffsetDateTime updatedAt;
     @JsonProperty("expires_at")
     public OffsetDateTime expiresAt;
-    public SecretKeyStatus status;
+    public Status status;
     public Boolean active;
     @JsonProperty("revoked_at")
     public OffsetDateTime revokedAt;

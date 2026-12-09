@@ -1,0 +1,71 @@
+package com.inttegro.orders;
+
+import com.inttegro.CustomData;
+
+import com.inttegro.RequestMeta;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.inttegro.customers.BillingDetails;
+import com.inttegro.customers.Data;
+import com.inttegro.customers.Shipping;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CreateParams {
+    @JsonProperty("request_meta")
+    public RequestMeta requestMeta;
+    @JsonProperty("customer_data")
+    public Data customerData;
+    @JsonProperty("customer_id")
+    public String customerId;
+    @JsonProperty("payment_method_id")
+    public String paymentMethodId;
+    @JsonProperty("payment_method_data")
+    public com.inttegro.paymentmethods.Data paymentMethodData;
+    @JsonProperty("statement_descriptor")
+    public String statementDescriptor;
+    @JsonProperty("statement_descriptor_prefix")
+    public String statementDescriptorPrefix;
+    @JsonProperty("execute_payment")
+    public Boolean executePayment;
+    public Boolean finalize;
+    @JsonProperty("checkout_settings")
+    public CheckoutSettings checkoutSettings;
+    @JsonProperty("payout_settings")
+    public PayoutSettings payoutSettings;
+    public String number;
+    @JsonProperty("receipt_number")
+    public String receiptNumber;
+    @JsonProperty("line_items")
+    public List<LineItemParams> lineItems;
+    @JsonProperty("custom_data")
+    public CustomData customData;
+    @JsonProperty("billing_details")
+    public BillingDetails billingDetails;
+    public Shipping shipping;
+
+    public static Builder builder() { return new Builder(); }
+    public static class Builder {
+        private final CreateParams params = new CreateParams();
+        private final List<LineItemParams> items = new ArrayList<>();
+        public Builder requestMeta(RequestMeta meta) { params.requestMeta = meta; return this; }
+        public Builder customerData(Data customer) { params.customerData = customer; return this; }
+        public Builder customerId(String customerId) { params.customerId = customerId; return this; }
+        public Builder paymentMethodId(String paymentMethodId) { params.paymentMethodId = paymentMethodId; return this; }
+        public Builder paymentMethodData(com.inttegro.paymentmethods.Data data) { params.paymentMethodData = data; return this; }
+        public Builder statementDescriptor(String desc) { params.statementDescriptor = desc; return this; }
+        public Builder statementDescriptorPrefix(String prefix) { params.statementDescriptorPrefix = prefix; return this; }
+        public Builder executePayment(boolean execute) { params.executePayment = execute; return this; }
+        public Builder finalizeOrder(boolean finalize) { params.finalize = finalize; return this; }
+        public Builder checkoutSettings(CheckoutSettings settings) { params.checkoutSettings = settings; return this; }
+        public Builder payoutSettings(PayoutSettings settings) { params.payoutSettings = settings; return this; }
+        public Builder number(String number) { params.number = number; return this; }
+        public Builder receiptNumber(String receiptNumber) { params.receiptNumber = receiptNumber; return this; }
+        public Builder lineItem(LineItemParams item) { this.items.add(item); return this; }
+        public Builder customData(CustomData data) { params.customData = data; return this; }
+        public Builder billingDetails(BillingDetails details) { params.billingDetails = details; return this; }
+        public Builder shipping(Shipping shipping) { params.shipping = shipping; return this; }
+        public CreateParams build() { params.lineItems = items; return params; }
+    }
+}

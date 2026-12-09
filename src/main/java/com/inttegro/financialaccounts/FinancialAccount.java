@@ -4,27 +4,27 @@ import java.time.OffsetDateTime;
 import com.inttegro.CustomData;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.inttegro.bankaccounts.BankAccountConfig;
-import com.inttegro.bankaccounts.BankAccountOwner;
-import com.inttegro.wallets.WalletConfig;
+import com.inttegro.bankaccounts.BankAccount;
+import com.inttegro.bankaccounts.Owner;
+import com.inttegro.wallets.Wallet;
 
 public class FinancialAccount {
     public String id;
     public String label;
-    public FinancialAccountType type;
+    public Type type;
     public String reference;
     public String currency;
     public String description;
     @JsonProperty(value = "fingerprint", required = true) public String fingerprint;
     @JsonProperty("pull_configuration") public PullPushConfig pullConfiguration;
     @JsonProperty("push_configuration") public PullPushConfig pushConfiguration;
-    public WalletConfig wallet;
-    @JsonProperty("bank_account") public BankAccountConfig bankAccount;
+    public Wallet wallet;
+    @JsonProperty("bank_account") public BankAccount bankAccount;
     @JsonProperty("dosh_account") public DoshAccount doshAccount;
-    public FinancialAccountVerification verification;
+    public Verification verification;
     @JsonProperty("archived_at") public OffsetDateTime archivedAt;
     @JsonProperty("disconnected_at") public OffsetDateTime disconnectedAt;
     @JsonProperty("created_at") public OffsetDateTime createdAt;
     @JsonProperty("custom_data") public CustomData customData;
-    public BankAccountOwner owner;
+    public Owner owner;
 }

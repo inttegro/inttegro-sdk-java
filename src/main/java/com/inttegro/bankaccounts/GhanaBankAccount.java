@@ -8,7 +8,7 @@ public class GhanaBankAccount {
     public String number;
     @JsonProperty("sort_code") public String sortCode;
     @JsonProperty("swift_code") public String swiftCode;
-    @JsonProperty("holder") public BankAccountOwner holder;
+    @JsonProperty("holder") public Owner holder;
 
     public static Builder builder() { return new Builder(); }
 
@@ -19,7 +19,7 @@ public class GhanaBankAccount {
         public Builder number(String number) { account.number = number; return this; }
         public Builder sortCode(String sortCode) { account.sortCode = sortCode; return this; }
         public Builder swiftCode(String swiftCode) { account.swiftCode = swiftCode; return this; }
-        public Builder holder(BankAccountOwner holder) { account.holder = holder; return this; }
+        public Builder holder(Owner holder) { account.holder = holder; return this; }
         public GhanaBankAccount build() { return account; }
     }
 }

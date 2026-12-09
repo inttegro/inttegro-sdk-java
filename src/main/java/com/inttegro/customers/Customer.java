@@ -6,7 +6,7 @@ import com.inttegro.CustomData;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Customer {
-    public CustomerBalance balance;
+    public Balance balance;
     @JsonProperty("billing_address")
     public Address billingAddress;
     public String id;

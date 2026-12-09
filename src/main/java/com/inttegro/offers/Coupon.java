@@ -8,7 +8,7 @@ import java.util.List;
 public class Coupon {
     public String id;
     public String code;
-    public OfferProfile profile;
+    public Profile profile;
     public String reference;
     public Boolean active;
     public List<CouponBenefit> benefits;

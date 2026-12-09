@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Discount {
     public String id;
-    public OfferProfile profile;
+    public Profile profile;
     public String reference;
     public List<DiscountCondition> conditions;
     @JsonProperty("applies_to") public List<DiscountAppliesTo> appliesTo;

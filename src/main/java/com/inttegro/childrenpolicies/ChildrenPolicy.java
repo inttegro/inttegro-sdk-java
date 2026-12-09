@@ -9,7 +9,7 @@ public record ChildrenPolicy(
         @JsonProperty("active_version") long activeVersion,
         String name,
         String description,
-        ChildrenPolicyCapabilities capabilities,
+        Capabilities capabilities,
         @JsonProperty("created_at") OffsetDateTime createdAt,
         @JsonProperty("updated_at") OffsetDateTime updatedAt,
         @JsonProperty("version_created_at") OffsetDateTime versionCreatedAt

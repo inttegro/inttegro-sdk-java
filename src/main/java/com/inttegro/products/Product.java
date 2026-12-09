@@ -8,7 +8,7 @@ import java.util.List;
 
 public class Product {
     public String id;
-    public ProductType type;
+    public Type type;
     public String reference;
     public String name;
     public String description;
@@ -16,12 +16,12 @@ public class Product {
     @JsonProperty("tax_code")
     public String taxCode;
     public String category;
-    public List<ProductPriceSummary> prices;
-    public ProductShipment shipment;
-    public ProductDimensions dimensions;
+    public List<PriceSummary> prices;
+    public Shipment shipment;
+    public Dimensions dimensions;
     @JsonProperty("unit_dim") public String unitDim;
-    public ProductMedia media;
-    public List<ProductAttribute> attributes;
+    public Media media;
+    public List<Attribute> attributes;
     @JsonProperty("custom_data")
     public CustomData customData;
     public Boolean active;

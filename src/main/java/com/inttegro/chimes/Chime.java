@@ -11,10 +11,10 @@ public class Chime {
     public String id;
     @JsonProperty("created_at") public OffsetDateTime createdAt;
     @JsonProperty("full_message") public String fullMessage;
-    public ChimeRecipient recipient;
+    public Recipient recipient;
     @JsonProperty("sender_id") public String senderId;
     public String purpose;
     @JsonProperty("custom_data") public CustomData customData;
-    public ChimeEmailMessage email;
-    public ChimeTransmission transmission;
+    public EmailMessage email;
+    public Transmission transmission;
 }

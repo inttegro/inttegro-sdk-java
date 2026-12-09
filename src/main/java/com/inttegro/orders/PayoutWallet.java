@@ -1,0 +1,29 @@
+package com.inttegro.orders;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.inttegro.customers.BillingDetails;
+import com.inttegro.customers.Data;
+import com.inttegro.customers.Shipping;
+import com.inttegro.paymentmethods.PaymentMethod;
+import com.inttegro.refunds.Refund;
+import com.inttegro.wallets.Type;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+
+public class PayoutWallet {
+    public Type type;
+    @JsonProperty("mobile_money")
+    public PayoutMobileMoney mobileMoney;
+
+    public static Builder builder() { return new Builder(); }
+
+    public static class Builder {
+        private final PayoutWallet wallet = new PayoutWallet();
+        public Builder type(Type type) { wallet.type = type; return this; }
+        public Builder mobileMoney(PayoutMobileMoney mobileMoney) { wallet.mobileMoney = mobileMoney; return this; }
+        public PayoutWallet build() { return wallet; }
+    }
+}

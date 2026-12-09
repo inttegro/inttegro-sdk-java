@@ -39,22 +39,22 @@ import com.inttegro.ApiException;
 import com.inttegro.Client;
 import com.inttegro.RequestMeta;
 import com.inttegro.money.Currency;
-import com.inttegro.customers.CustomerData;
+import com.inttegro.customers.Data;
 import com.inttegro.orders.CheckoutSettings;
+import com.inttegro.orders.CreateParams;
+import com.inttegro.orders.LineItemParams;
 import com.inttegro.orders.Order;
-import com.inttegro.orders.OrderCreateParams;
-import com.inttegro.orders.OrderLineItemParams;
-import com.inttegro.prices.PriceParams;
-import com.inttegro.products.ProductType;
+import com.inttegro.prices.Params;
+import com.inttegro.products.Type;
 
 public class CheckoutExample {
   public static void main(String[] args) throws Exception {
     Client inttegro = new Client(System.getenv("INTTEGRO_API_KEY"));
 
     try {
-      Order order = inttegro.orders().create(OrderCreateParams.builder()
+      Order order = inttegro.orders().create(CreateParams.builder()
           .requestMeta(RequestMeta.withIdempotencyKey("checkout-cart-123"))
-          .customerData(CustomerData.builder()
+          .customerData(Data.builder()
               .name("Akua Mensah")
               .email("akua@example.com")
               .phoneNumber("+233544998605")
@@ -64,11 +64,11 @@ public class CheckoutExample {
               .redirectUrl("https://example.com/orders/complete")
               .cancelUrl("https://example.com/cart")
               .build())
-          .lineItem(OrderLineItemParams.product(product -> product
-              .type(ProductType.DIGITAL)
+          .lineItem(LineItemParams.product(product -> product
+              .type(Type.DIGITAL)
               .name("Monthly subscription")
               .quantity(1)
-              .price(PriceParams.of(Currency.GHS, 5000))))
+              .price(Params.of(Currency.GHS, 5000))))
           .build());
 
       if (order.invoice == null || order.invoice.format == null || order.invoice.format.web == null) {
@@ -92,14 +92,14 @@ Refunds target paid order line items and return money to the original payment me
 ```java
 import com.inttegro.money.AmountParams;
 import com.inttegro.money.Currency;
-import com.inttegro.refunds.CreateRefundLineItem;
-import com.inttegro.refunds.CreateRefundParams;
-import com.inttegro.refunds.RefundReason;
+import com.inttegro.refunds.CreateLineItem;
+import com.inttegro.refunds.CreateParams;
+import com.inttegro.refunds.Reason;
 
-var refund = inttegro.refunds().create(CreateRefundParams.builder()
+var refund = inttegro.refunds().create(CreateParams.builder()
     .orderId("or_0123456789abcdefghijklmnopqrstuvwxyzABCD")
-    .reason(RefundReason.ITEM_RETURNED)
-    .lineItem(CreateRefundLineItem.builder()
+    .reason(Reason.ITEM_RETURNED)
+    .lineItem(CreateLineItem.builder()
         .orderLineItemId("oli_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN")
         .refundAmount(AmountParams.of(Currency.GHS, 2500))
         .build())

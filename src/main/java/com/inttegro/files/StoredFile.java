@@ -9,8 +9,8 @@ import java.util.Map;
 public final class StoredFile {
     public String id;
     public String purpose;
-    public FileStatus status;
-    @JsonProperty("scan_status") public FileScanStatus scanStatus;
+    public Status status;
+    @JsonProperty("scan_status") public ScanStatus scanStatus;
     public String name;
     public String filename;
     @JsonProperty("content_type") public String contentType;

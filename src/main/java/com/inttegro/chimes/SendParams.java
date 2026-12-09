@@ -1,0 +1,32 @@
+package com.inttegro.chimes;
+
+import com.inttegro.CustomData;
+import com.inttegro.RequestMeta;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
+import java.util.Map;
+
+public class SendParams {
+    public Recipient recipient;
+    @JsonProperty("full_message") public String fullMessage;
+    public Transport transport;
+    public String sender;
+    public String purpose;
+    @JsonProperty("custom_data") public CustomData customData;
+    @JsonProperty("request_meta") public RequestMeta requestMeta;
+
+    public static Builder builder() { return new Builder(); }
+
+    public static class Builder {
+        private final SendParams params = new SendParams();
+        public Builder recipient(Recipient recipient) { params.recipient = recipient; return this; }
+        public Builder fullMessage(String fullMessage) { params.fullMessage = fullMessage; return this; }
+        public Builder transport(Transport transport) { params.transport = transport; return this; }
+        public Builder sender(String sender) { params.sender = sender; return this; }
+        public Builder purpose(String purpose) { params.purpose = purpose; return this; }
+        public Builder customData(CustomData customData) { params.customData = customData; return this; }
+        public Builder requestMeta(RequestMeta requestMeta) { params.requestMeta = requestMeta; return this; }
+        public SendParams build() { return params; }
+    }
+}
