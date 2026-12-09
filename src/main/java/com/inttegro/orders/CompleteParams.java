@@ -1,0 +1,28 @@
+package com.inttegro.orders;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.inttegro.customers.BillingDetails;
+import com.inttegro.customers.Data;
+import com.inttegro.customers.Shipping;
+import com.inttegro.paymentmethods.PaymentMethod;
+import com.inttegro.refunds.Refund;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+
+public class CompleteParams {
+    @JsonProperty("order_id") public String orderId;
+    @JsonProperty("paid_out_of_band") public Boolean paidOutOfBand;
+
+    public static Builder builder() { return new Builder(); }
+
+    public static class Builder {
+        private final CompleteParams params = new CompleteParams();
+        public Builder orderId(String orderId) { params.orderId = orderId; return this; }
+        public Builder paidOutOfBand(Boolean paidOutOfBand) { params.paidOutOfBand = paidOutOfBand; return this; }
+        public Builder paidOutOfBand(boolean paidOutOfBand) { params.paidOutOfBand = paidOutOfBand; return this; }
+        public CompleteParams build() { return params; }
+    }
+}

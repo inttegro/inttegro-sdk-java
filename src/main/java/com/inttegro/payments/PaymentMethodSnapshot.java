@@ -2,7 +2,7 @@ package com.inttegro.payments;
 
 import java.time.OffsetDateTime;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.inttegro.paymentmethods.PaymentMethodType;
+import com.inttegro.paymentmethods.Type;
 
 public class PaymentMethodSnapshot {
     public String id;
@@ -12,7 +12,7 @@ public class PaymentMethodSnapshot {
     @JsonProperty("customer_id") public String customerId;
     @JsonProperty("mobile_money") public PaymentMethodSnapshotMobileMoney mobileMoney;
     public PaymentMethodOwner owner;
-    public PaymentMethodType type;
+    public Type type;
     public boolean verified;
     @JsonProperty("verified_at") public OffsetDateTime verifiedAt;
 }

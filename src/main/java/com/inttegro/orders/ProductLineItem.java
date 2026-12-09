@@ -4,13 +4,13 @@ import com.inttegro.CustomData;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.inttegro.prices.Price;
-import com.inttegro.products.ProductType;
+import com.inttegro.products.Type;
 
 public class ProductLineItem {
     public String id;
     @JsonProperty("product_id") public String productId;
     @JsonProperty("price_id") public String priceId;
-    public ProductType type;
+    public Type type;
     public String name;
     public String about;
     public String category;
@@ -29,7 +29,7 @@ public class ProductLineItem {
         public Builder id(String id) { item.id = id; return this; }
         public Builder productId(String productId) { item.productId = productId; return this; }
         public Builder priceId(String priceId) { item.priceId = priceId; return this; }
-        public Builder type(ProductType type) { item.type = type; return this; }
+        public Builder type(Type type) { item.type = type; return this; }
         public Builder name(String name) { item.name = name; return this; }
         public Builder about(String about) { item.about = about; return this; }
         public Builder category(String category) { item.category = category; return this; }

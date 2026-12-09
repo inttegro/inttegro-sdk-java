@@ -3,7 +3,6 @@ package com.inttegro.balances;
 import java.time.OffsetDateTime;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.inttegro.money.Amount;
 
 public class BalanceTransaction {
     public String id;
@@ -14,9 +13,9 @@ public class BalanceTransaction {
     @JsonProperty("order_id") public String orderId;
     public BalanceTransactionAmount amount;
     public List<BalanceTransactionAllocation> allocations;
-    @JsonProperty("available_amount") public Amount availableAmount;
-    @JsonProperty("pending_amount") public Amount pendingAmount;
-    @JsonProperty("spent_amount") public Amount spentAmount;
+    @JsonProperty("available_amount") public com.inttegro.money.Amount availableAmount;
+    @JsonProperty("pending_amount") public com.inttegro.money.Amount pendingAmount;
+    @JsonProperty("spent_amount") public com.inttegro.money.Amount spentAmount;
     @JsonProperty("available_at") public OffsetDateTime availableAt;
     /** @deprecated Inspect {@link #allocations} for current payout participation. */
     @Deprecated

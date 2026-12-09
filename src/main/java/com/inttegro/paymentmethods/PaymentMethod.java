@@ -12,14 +12,14 @@ public class PaymentMethod {
     @JsonProperty("customer_id")
     public String customerId;
     public String fingerprint;
-    public PaymentMethodType type;
+    public Type type;
     @JsonProperty("mobile_money")
     public MobileMoneySummary mobileMoney;
     @JsonProperty("bank_account")
     public BankAccountSummary bankAccount;
     public CardSummary card;
-    public PaymentMethodOwner owner;
-    public PaymentMethodSupplied supplied;
+    public Owner owner;
+    public Supplied supplied;
     public VerificationMetadata verification;
     @JsonProperty("custom_data")
     public CustomData customData;

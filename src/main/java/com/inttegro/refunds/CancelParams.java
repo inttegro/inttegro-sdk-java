@@ -1,0 +1,25 @@
+package com.inttegro.refunds;
+
+import com.inttegro.RequestMeta;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+public class CancelParams {
+    @JsonProperty("refund_id") public String refundId;
+    public String reason;
+    @JsonProperty("request_meta") public RequestMeta requestMeta;
+
+    public static Builder builder() { return new Builder(); }
+
+    public static class Builder {
+        private final CancelParams params = new CancelParams();
+        public Builder refundId(String refundId) { params.refundId = refundId; return this; }
+        public Builder reason(String reason) { params.reason = reason; return this; }
+        public Builder requestMeta(RequestMeta requestMeta) { params.requestMeta = requestMeta; return this; }
+        public CancelParams build() { return params; }
+    }
+}

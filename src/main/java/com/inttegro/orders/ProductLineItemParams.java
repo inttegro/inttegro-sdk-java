@@ -4,8 +4,8 @@ import com.inttegro.CustomData;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.inttegro.prices.PriceParams;
-import com.inttegro.products.ProductType;
+import com.inttegro.prices.Params;
+import com.inttegro.products.Type;
 import java.util.Map;
 
 /** Product line-item fields supplied in an order request. */
@@ -13,11 +13,11 @@ import java.util.Map;
 public class ProductLineItemParams {
     public String id;
     @JsonProperty("product_id") public String productId;
-    public ProductType type;
+    public Type type;
     public String name;
     public String about;
     public Long quantity;
-    public PriceParams price;
+    public Params price;
     @JsonProperty("price_id") public String priceId;
     @JsonProperty("customer_selected_price") public CustomerSelectedPriceInput customerSelectedPrice;
     public String reference;
@@ -29,11 +29,11 @@ public class ProductLineItemParams {
         private final ProductLineItemParams item = new ProductLineItemParams();
         public Builder id(String id) { item.id = id; return this; }
 	public Builder productId(String productId) { item.productId = productId; return this; }
-        public Builder type(ProductType type) { item.type = type; return this; }
+        public Builder type(Type type) { item.type = type; return this; }
         public Builder name(String name) { item.name = name; return this; }
         public Builder about(String about) { item.about = about; return this; }
         public Builder quantity(long quantity) { item.quantity = quantity; return this; }
-        public Builder price(PriceParams price) { item.price = price; return this; }
+        public Builder price(Params price) { item.price = price; return this; }
         public Builder priceId(String priceId) { item.priceId = priceId; return this; }
         public Builder customerSelectedPrice(CustomerSelectedPriceInput selectedPrice) { item.customerSelectedPrice = selectedPrice; return this; }
         public Builder reference(String reference) { item.reference = reference; return this; }

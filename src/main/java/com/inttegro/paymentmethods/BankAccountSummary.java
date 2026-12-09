@@ -1,11 +1,10 @@
 package com.inttegro.paymentmethods;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.inttegro.bankaccounts.BankAccountType;
 import java.util.Map;
 
 public class BankAccountSummary {
     @JsonProperty("ghana_bank_account")
     public GhanaBankAccountSummary ghanaBankAccount;
-    public BankAccountType type;
+    public com.inttegro.bankaccounts.Type type;
 }

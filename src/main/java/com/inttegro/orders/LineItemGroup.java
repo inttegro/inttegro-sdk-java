@@ -3,9 +3,8 @@ package com.inttegro.orders;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.inttegro.money.Amount;
-import com.inttegro.customers.Address;
 import com.inttegro.customers.BillingDetails;
-import com.inttegro.customers.CustomerData;
+import com.inttegro.customers.Data;
 import com.inttegro.customers.Shipping;
 import com.inttegro.paymentmethods.PaymentMethod;
 import com.inttegro.refunds.Refund;
@@ -15,6 +14,6 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 public class LineItemGroup {
-    @JsonProperty("line_items") public List<OrderLineItem> lineItems;
+    @JsonProperty("line_items") public List<LineItem> lineItems;
     public Amount total;
 }

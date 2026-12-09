@@ -11,7 +11,7 @@ public class CatalogPrice {
     public String label;
     public String about;
     public Boolean active;
-    public PriceType type;
+    public Type type;
     @JsonProperty("fixed_amount")
     public Amount fixedAmount;
     @JsonProperty("customer_selected_amount")

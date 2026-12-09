@@ -3,17 +3,14 @@ package com.inttegro;
 import com.inttegro.orders.Order;
 import com.inttegro.customers.Customer;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.inttegro.orders.OrderStatus;
 import com.inttegro.paymentmethods.PaymentMethod;
 import com.inttegro.payments.Payment;
-import com.inttegro.payments.PaymentNextAction;
-import com.inttegro.payments.PaymentNextActionType;
-import com.inttegro.payments.PaymentStatus;
+import com.inttegro.payments.NextAction;
+import com.inttegro.payments.NextActionType;
 import com.inttegro.products.Product;
 import com.inttegro.purchaseintents.PurchaseIntent;
-import com.inttegro.purchaseintents.PurchaseIntentStatus;
-import com.inttegro.purchaseintents.PurchaseIntentUsage;
-import com.inttegro.purchaseintents.PurchaseIntentUsageOrder;
+import com.inttegro.purchaseintents.Usage;
+import com.inttegro.purchaseintents.UsageOrder;
 import org.junit.jupiter.api.Test;
 
 import java.time.OffsetDateTime;
@@ -31,13 +28,13 @@ class ResourceSemanticsTest {
 
     @Test
     void answersPaymentAndOrderQuestions() {
-        PaymentNextAction action = new PaymentNextAction();
-        action.type = PaymentNextActionType.REDIRECT;
+        NextAction action = new NextAction();
+        action.type = NextActionType.REDIRECT;
         Payment payment = new Payment();
-        payment.status = PaymentStatus.REQUIRES_ACTION;
+        payment.status = com.inttegro.payments.Status.REQUIRES_ACTION;
         payment.nextAction = action;
         Order order = new Order();
-        order.status = OrderStatus.REQUIRES_PAYMENT;
+        order.status = com.inttegro.orders.Status.REQUIRES_PAYMENT;
         order.payment = payment;
 
         assertTrue(payment.requiresAction());
@@ -49,11 +46,11 @@ class ResourceSemanticsTest {
 
     @Test
     void answersCatalogAndPaymentMethodQuestions() {
-        PurchaseIntentUsageOrder usedOrder = new PurchaseIntentUsageOrder();
+        UsageOrder usedOrder = new UsageOrder();
         usedOrder.id = "or_123";
-        PurchaseIntentUsage usage = PurchaseIntentUsage.builder().singleUse(true).order(usedOrder).build();
+        Usage usage = Usage.builder().singleUse(true).order(usedOrder).build();
         PurchaseIntent intent = new PurchaseIntent();
-        intent.status = PurchaseIntentStatus.USED;
+        intent.status = com.inttegro.purchaseintents.Status.USED;
         intent.usage = usage;
 
         Product product = new Product();

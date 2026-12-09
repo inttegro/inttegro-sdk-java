@@ -1,7 +1,5 @@
 package com.inttegro;
 
-import com.inttegro.childrenpolicies.PageChildrenPoliciesParams;
-import com.inttegro.operatingpolicies.PageOperatingPoliciesParams;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -64,8 +62,8 @@ class PolicyHistoryTest {
         assertEquals(2, client.operatingPolicies().lookup("op_1").version());
         assertEquals(2, client.operatingPolicies().lookup("op_1", 2).version());
 
-        var childrenPage = client.childrenPolicies().page(PageChildrenPoliciesParams.builder().build());
-        var operatingPage = client.operatingPolicies().page(PageOperatingPoliciesParams.builder()
+        var childrenPage = client.childrenPolicies().page(com.inttegro.childrenpolicies.PageParams.builder().build());
+        var operatingPage = client.operatingPolicies().page(com.inttegro.operatingpolicies.PageParams.builder()
                 .operatingPolicyId("op_1")
                 .number(1)
                 .size(10)

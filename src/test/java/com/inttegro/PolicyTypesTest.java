@@ -2,9 +2,9 @@ package com.inttegro;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.inttegro.apps.CreateAppParams;
-import com.inttegro.operatingpolicies.OperatingPolicyCapabilitiesInput;
-import com.inttegro.operatingpolicies.OperatingPolicySelection;
+import com.inttegro.apps.CreateParams;
+import com.inttegro.operatingpolicies.CapabilitiesInput;
+import com.inttegro.operatingpolicies.Selection;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,18 +15,18 @@ class PolicyTypesTest {
 
     @Test
     void appOperatingPolicySelectionsUseThePublicWireShape() {
-        CreateAppParams named = CreateAppParams.builder()
+        CreateParams named = CreateParams.builder()
                 .name("Child")
-                .operatingPolicy(OperatingPolicySelection.byId("op_123"))
+                .operatingPolicy(Selection.byId("op_123"))
                 .build();
         JsonNode namedJson = mapper.valueToTree(named);
         assertEquals("op_123", namedJson.at("/operating_policy/id").asText());
 
-        OperatingPolicyCapabilitiesInput capabilities =
-                new OperatingPolicyCapabilitiesInput(null, null, null);
-        CreateAppParams inline = CreateAppParams.builder()
+        CapabilitiesInput capabilities =
+                new CapabilitiesInput(null, null, null);
+        CreateParams inline = CreateParams.builder()
                 .name("Child")
-                .operatingPolicy(OperatingPolicySelection.inline(capabilities))
+                .operatingPolicy(Selection.inline(capabilities))
                 .build();
         JsonNode inlineJson = mapper.valueToTree(inline);
         assertTrue(inlineJson.at("/operating_policy/capabilities").isObject());

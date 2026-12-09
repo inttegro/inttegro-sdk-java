@@ -10,7 +10,7 @@ public class Promotion {
     public String type;
     public PromotionTarget coupon;
     public PromotionTarget discount;
-    public OfferProfile profile;
+    public Profile profile;
     public PromotionSchedule schedule;
     public PromotionActivation activation;
     public Integer priority;

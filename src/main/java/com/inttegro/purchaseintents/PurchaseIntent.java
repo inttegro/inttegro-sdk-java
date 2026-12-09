@@ -13,20 +13,20 @@ public class PurchaseIntent {
     public String id;
     @JsonProperty("inactive_at")
     public OffsetDateTime inactiveAt;
-    public PurchaseIntentMerchant merchant;
-    public PurchaseIntentPrice price;
-    public PurchaseIntentPresentation presentation;
-    public PurchaseIntentProduct product;
-    public PurchaseIntentQuantity quantity;
-    public PurchaseIntentStatus status;
+    public Merchant merchant;
+    public Price price;
+    public Presentation presentation;
+    public Product product;
+    public Quantity quantity;
+    public Status status;
     @JsonProperty("updated_at")
     public OffsetDateTime updatedAt;
-    public PurchaseIntentUsage usage;
+    public Usage usage;
     @JsonProperty("variant_set")
-    public PurchaseIntentVariantSet variantSet;
+    public VariantSet variantSet;
 
     /** Whether the purchase intent is currently active. */
-    public boolean isActive() { return status == PurchaseIntentStatus.ACTIVE; }
+    public boolean isActive() { return status == Status.ACTIVE; }
 
     /** Whether the purchase intent can create at most one order. */
     public boolean isSingleUse() {

@@ -13,16 +13,16 @@ public class Payment {
     @JsonProperty("statement_descriptor") public String statementDescriptor;
     @JsonProperty("payment_method_types") public List<String> paymentMethodTypes;
     @JsonProperty("payment_method") public PaymentMethodSnapshot paymentMethod;
-    @JsonProperty("billing_details") public PaymentBillingDetails billingDetails;
-    public PaymentCustomer customer;
-    public PaymentReceipt receipt;
-    @JsonProperty("latest_attempt") public PaymentAttempt latestAttempt;
+    @JsonProperty("billing_details") public BillingDetails billingDetails;
+    public Customer customer;
+    public Receipt receipt;
+    @JsonProperty("latest_attempt") public Attempt latestAttempt;
     public Amount amount;
-    @JsonProperty("next_action") public PaymentNextAction nextAction;
-    @JsonProperty("latest_error") public PaymentError latestError;
+    @JsonProperty("next_action") public NextAction nextAction;
+    @JsonProperty("latest_error") public Error latestError;
     @JsonProperty("balance_transaction") public BalanceTransaction balanceTransaction;
     @JsonProperty("payout_configuration") public PayoutConfiguration payoutConfiguration;
-    public PaymentStatus status;
+    public Status status;
     @JsonProperty("initiated_at") public OffsetDateTime initiatedAt;
     @JsonProperty("executed_at") public OffsetDateTime executedAt;
     @JsonProperty("due_at") public OffsetDateTime dueAt;
@@ -33,19 +33,19 @@ public class Payment {
     @JsonProperty("failed_at") public OffsetDateTime failedAt;
 
     /** Whether the payment completed successfully. */
-    public boolean isPaid() { return status == PaymentStatus.PAID; }
+    public boolean isPaid() { return status == Status.PAID; }
 
     /** Whether the payment is waiting for customer or merchant action. */
-    public boolean requiresAction() { return status == PaymentStatus.REQUIRES_ACTION; }
+    public boolean requiresAction() { return status == Status.REQUIRES_ACTION; }
 
     /** Whether the payment has reached a final state. */
     public boolean isTerminal() {
-        return status == PaymentStatus.PAID
-                || status == PaymentStatus.CANCELED
-                || status == PaymentStatus.EXPIRED
-                || status == PaymentStatus.FAILED;
+        return status == Status.PAID
+                || status == Status.CANCELED
+                || status == Status.EXPIRED
+                || status == Status.FAILED;
     }
 
     /** Action details when the payment currently requires action. */
-    public PaymentNextAction requiredAction() { return requiresAction() ? nextAction : null; }
+    public NextAction requiredAction() { return requiresAction() ? nextAction : null; }
 }

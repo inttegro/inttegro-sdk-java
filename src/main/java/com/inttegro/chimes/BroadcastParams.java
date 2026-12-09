@@ -1,0 +1,27 @@
+package com.inttegro.chimes;
+
+import com.inttegro.RequestMeta;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
+
+public class BroadcastParams {
+    public List<String> recipients;
+    @JsonProperty("message_template") public String messageTemplate;
+    @JsonProperty("service_name") public String serviceName;
+    public String sender;
+    public String purpose;
+    @JsonProperty("request_meta") public RequestMeta requestMeta;
+
+    public static Builder builder() { return new Builder(); }
+
+    public static class Builder {
+        private final BroadcastParams params = new BroadcastParams();
+        public Builder recipients(List<String> recipients) { params.recipients = recipients; return this; }
+        public Builder messageTemplate(String messageTemplate) { params.messageTemplate = messageTemplate; return this; }
+        public Builder serviceName(String serviceName) { params.serviceName = serviceName; return this; }
+        public Builder sender(String sender) { params.sender = sender; return this; }
+        public Builder purpose(String purpose) { params.purpose = purpose; return this; }
+        public Builder requestMeta(RequestMeta requestMeta) { params.requestMeta = requestMeta; return this; }
+        public BroadcastParams build() { return params; }
+    }
+}

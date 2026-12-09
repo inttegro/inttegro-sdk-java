@@ -852,11 +852,11 @@ public class Client {
             this.client = client;
         }
 
-        public StoredFile create(FileCreateParams params) throws IOException, InterruptedException, ApiException {
+        public StoredFile create(com.inttegro.files.CreateParams params) throws IOException, InterruptedException, ApiException {
             return create(params, null);
         }
 
-        public StoredFile create(FileCreateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+        public StoredFile create(com.inttegro.files.CreateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
             Map<String, Object> fields = client.toRequestMap(params);
             Object file = fields.remove("file");
             return client.multipartResource("/files/create", fields, Map.of("file", toPath(file)), options, true, "file", StoredFile.class);
@@ -866,11 +866,11 @@ public class Client {
             return client.requestResource("/files/lookup", Map.of("file_id", fileId), "file", StoredFile.class);
         }
 
-        public StoredFilePage page(FilePageParams params) throws IOException, InterruptedException, ApiException {
+        public StoredFilePage page(com.inttegro.files.PageParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/files/page", client.toRequestMap(params), "page", StoredFilePage.class);
         }
 
-        public FileDownload contents(FileContentsParams params) throws IOException, InterruptedException, ApiException {
+        public FileDownload contents(ContentsParams params) throws IOException, InterruptedException, ApiException {
             return client.binaryRequest("POST", "/files/contents", client.toRequestMap(params), true);
         }
 
@@ -922,12 +922,12 @@ public class Client {
             this.client = client;
         }
 
-        public FileReferenceReconciliation reconcile(FileReferenceReconcileParams params) throws IOException, InterruptedException, ApiException {
-            return client.request("POST", "/file_references/reconcile", params, FileReferenceReconciliation.class);
+        public Reconciliation reconcile(ReconcileParams params) throws IOException, InterruptedException, ApiException {
+            return client.request("POST", "/file_references/reconcile", params, Reconciliation.class);
         }
 
-        public FileReferenceReconciliation reconcile(FileReferenceReconcileParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
-            return client.requestWithOptions("POST", "/file_references/reconcile", params, options, FileReferenceReconciliation.class);
+        public Reconciliation reconcile(ReconcileParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+            return client.requestWithOptions("POST", "/file_references/reconcile", params, options, Reconciliation.class);
         }
     }
 
@@ -992,19 +992,19 @@ public class Client {
             this.client = client;
         }
 
-        public MessageTemplate create(CreateMessageTemplateParams params) throws IOException, InterruptedException, ApiException {
+        public MessageTemplate create(com.inttegro.messages.CreateParams params) throws IOException, InterruptedException, ApiException {
             return create(params, null);
         }
 
-        public MessageTemplate create(CreateMessageTemplateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+        public MessageTemplate create(com.inttegro.messages.CreateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
             return client.requestResourceWithOptions("/message_templates/create", client.toRequestMap(params), options, "message_template", MessageTemplate.class);
         }
 
-        public MessageTemplate update(UpdateMessageTemplateParams params) throws IOException, InterruptedException, ApiException {
+        public MessageTemplate update(com.inttegro.messages.UpdateParams params) throws IOException, InterruptedException, ApiException {
             return update(params, null);
         }
 
-        public MessageTemplate update(UpdateMessageTemplateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+        public MessageTemplate update(com.inttegro.messages.UpdateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
             return client.requestResourceWithOptions("/message_templates/update", client.toRequestMap(params), options, "message_template", MessageTemplate.class);
         }
 
@@ -1028,12 +1028,12 @@ public class Client {
             return client.requestResource("/message_templates/lookup", Map.of("id", templateId), "message_template", MessageTemplate.class);
         }
 
-        public MessageTemplatePage page(PageMessageTemplatesParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/message_templates/page", params, "page", MessageTemplatePage.class);
+        public com.inttegro.messages.Page page(com.inttegro.messages.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/message_templates/page", params, "page", com.inttegro.messages.Page.class);
         }
 
-        public MessageTemplatePreview renderPreview(RenderMessageTemplatePreviewParams params) throws IOException, InterruptedException, ApiException {
-            return client.request("POST", "/message_templates/render_preview", params, MessageTemplatePreview.class);
+        public Preview renderPreview(RenderPreviewParams params) throws IOException, InterruptedException, ApiException {
+            return client.request("POST", "/message_templates/render_preview", params, Preview.class);
         }
 
     }
@@ -1072,11 +1072,11 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if the API returns an error (400, 401, 422)
          */
-        public Order create(OrderCreateParams params) throws IOException, InterruptedException, ApiException {
+        public Order create(com.inttegro.orders.CreateParams params) throws IOException, InterruptedException, ApiException {
             return requestOrder("/orders/create", params);
         }
 
-        public ApiResponse<Order> createWithResponse(OrderCreateParams params)
+        public ApiResponse<Order> createWithResponse(com.inttegro.orders.CreateParams params)
                 throws IOException, InterruptedException, ApiException {
             return requestOrderWithResponse("/orders/create", params);
         }
@@ -1094,12 +1094,12 @@ public class Client {
          * @throws ApiException if the order is not found (404) or other API errors occur
          */
         public Order lookup(String orderId) throws IOException, InterruptedException, ApiException {
-            OrderLookupParams p = new OrderLookupParams();
+            com.inttegro.orders.LookupParams p = new com.inttegro.orders.LookupParams();
             p.orderId = orderId;
             return requestOrder("/orders/lookup", p);
         }
 
-        public Order update(OrderUpdateParams params) throws IOException, InterruptedException, ApiException {
+        public Order update(com.inttegro.orders.UpdateParams params) throws IOException, InterruptedException, ApiException {
             return requestOrder("/orders/update", params);
         }
 
@@ -1121,7 +1121,7 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if the order is not found (404), already paid, or other API errors occur
          */
-        public Order pay(OrderPayParams params) throws IOException, InterruptedException, ApiException {
+        public Order pay(PayParams params) throws IOException, InterruptedException, ApiException {
             return requestOrder("/orders/pay", params);
         }
 
@@ -1138,7 +1138,7 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if the token is invalid (400), order not found (404), or other API errors occur
          */
-        public Order confirmPayment(OrderConfirmParams params) throws IOException, InterruptedException, ApiException {
+        public Order confirmPayment(ConfirmParams params) throws IOException, InterruptedException, ApiException {
             return requestOrder("/orders/confirm_payment", params);
         }
 
@@ -1155,13 +1155,13 @@ public class Client {
          * @throws ApiException if the order is not found (404) or doesn't require confirmation
          */
         public Order requestConfirmation(String orderId) throws IOException, InterruptedException, ApiException {
-            OrderRequestConfirmationParams p = new OrderRequestConfirmationParams();
+            RequestConfirmationParams p = new RequestConfirmationParams();
             p.orderId = orderId;
             p.requestMeta = stableOrderRequestMeta("request_confirmation", orderId);
             return requestConfirmation(p);
         }
 
-        public Order requestConfirmation(OrderRequestConfirmationParams params) throws IOException, InterruptedException, ApiException {
+        public Order requestConfirmation(RequestConfirmationParams params) throws IOException, InterruptedException, ApiException {
             return requestOrder("/orders/request_confirmation", params);
         }
 
@@ -1182,13 +1182,13 @@ public class Client {
          * @throws ApiException if the order is not found (404), already finalized, or cannot be finalized (422)
          */
         public Order finalizeOrder(String orderId) throws IOException, InterruptedException, ApiException {
-            OrderFinalizeParams p = new OrderFinalizeParams();
+            FinalizeParams p = new FinalizeParams();
             p.orderId = orderId;
             p.requestMeta = stableOrderRequestMeta("finalize", orderId);
             return finalizeOrder(p);
         }
 
-        public Order finalizeOrder(OrderFinalizeParams params) throws IOException, InterruptedException, ApiException {
+        public Order finalizeOrder(FinalizeParams params) throws IOException, InterruptedException, ApiException {
             return requestOrder("/orders/finalize", params);
         }
 
@@ -1201,8 +1201,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if the order is not found or delivery fails
          */
-        public OrderDocumentDeliveryResult sendInvoice(OrderSendInvoiceParams params) throws IOException, InterruptedException, ApiException {
-            return client.request("POST", "/orders/send_invoice", params, OrderDocumentDeliveryResult.class);
+        public DocumentDeliveryResult sendInvoice(SendInvoiceParams params) throws IOException, InterruptedException, ApiException {
+            return client.request("POST", "/orders/send_invoice", params, DocumentDeliveryResult.class);
         }
 
         /**
@@ -1214,8 +1214,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if the order is not found, unpaid, or delivery fails
          */
-        public OrderDocumentDeliveryResult sendReceipt(OrderSendReceiptParams params) throws IOException, InterruptedException, ApiException {
-            return client.request("POST", "/orders/send_receipt", params, OrderDocumentDeliveryResult.class);
+        public DocumentDeliveryResult sendReceipt(SendReceiptParams params) throws IOException, InterruptedException, ApiException {
+            return client.request("POST", "/orders/send_receipt", params, DocumentDeliveryResult.class);
         }
 
         /**
@@ -1235,7 +1235,7 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if the order is not found (404), payment not paid, or other API errors occur
          */
-        public Order complete(OrderCompleteParams params) throws IOException, InterruptedException, ApiException {
+        public Order complete(CompleteParams params) throws IOException, InterruptedException, ApiException {
             return requestOrder("/orders/complete", params);
         }
 
@@ -1252,13 +1252,13 @@ public class Client {
          * @throws ApiException if the order is not found (404) or cannot be cancelled
          */
         public Order cancel(String orderId) throws IOException, InterruptedException, ApiException {
-            OrderCancelParams p = new OrderCancelParams();
+            com.inttegro.orders.CancelParams p = new com.inttegro.orders.CancelParams();
             p.orderId = orderId;
             p.requestMeta = stableOrderRequestMeta("cancel", orderId);
             return cancel(p);
         }
 
-        public Order cancel(OrderCancelParams params) throws IOException, InterruptedException, ApiException {
+        public Order cancel(com.inttegro.orders.CancelParams params) throws IOException, InterruptedException, ApiException {
             return requestOrder("/orders/cancel", params);
         }
 
@@ -1274,8 +1274,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid pagination parameters are provided (400)
          */
-        public OrderPage page(OrderPageParams params) throws IOException, InterruptedException, ApiException {
-            return requestResource("/orders/page", params, "page", OrderPage.class);
+        public com.inttegro.orders.Page page(com.inttegro.orders.PageParams params) throws IOException, InterruptedException, ApiException {
+            return requestResource("/orders/page", params, "page", com.inttegro.orders.Page.class);
         }
 
         public ResourceSearchPage search(ResourceSearchRequest request) throws IOException, InterruptedException, ApiException {
@@ -1319,37 +1319,37 @@ public class Client {
         }
 
         /** Creates a full or partial refund against one or more paid order line items. */
-        public Refund create(CreateRefundParams params) throws IOException, InterruptedException, ApiException {
+        public Refund create(com.inttegro.refunds.CreateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/refunds/create", params, "refund", Refund.class);
         }
 
         /** Creates a refund with an explicit idempotency key. */
-        public Refund create(CreateRefundParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+        public Refund create(com.inttegro.refunds.CreateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
             return client.requestResourceWithOptions("/refunds/create", params, options, "refund", Refund.class);
         }
 
         public Refund cancel(String refundId) throws IOException, InterruptedException, ApiException {
-            return cancel(CancelRefundParams.builder().refundId(refundId).build());
+            return cancel(com.inttegro.refunds.CancelParams.builder().refundId(refundId).build());
         }
 
-        public Refund cancel(CancelRefundParams params) throws IOException, InterruptedException, ApiException {
+        public Refund cancel(com.inttegro.refunds.CancelParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/refunds/cancel", params, "refund", Refund.class);
         }
 
-        public Refund cancel(CancelRefundParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+        public Refund cancel(com.inttegro.refunds.CancelParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
             return client.requestResourceWithOptions("/refunds/cancel", params, options, "refund", Refund.class);
         }
 
         public Refund lookup(String refundId) throws IOException, InterruptedException, ApiException {
-            return lookup(LookupRefundParams.builder().refundId(refundId).build());
+            return lookup(com.inttegro.refunds.LookupParams.builder().refundId(refundId).build());
         }
 
-        public Refund lookup(LookupRefundParams params) throws IOException, InterruptedException, ApiException {
+        public Refund lookup(com.inttegro.refunds.LookupParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/refunds/lookup", params, "refund", Refund.class);
         }
 
-        public RefundPage page(RefundPageParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/refunds/page", params, "page", RefundPage.class);
+        public com.inttegro.refunds.Page page(com.inttegro.refunds.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/refunds/page", params, "page", com.inttegro.refunds.Page.class);
         }
     }
 
@@ -1372,7 +1372,7 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid parameters (400), unauthorized (401), or validation fails (422)
          */
-        public Chime send(SendChimeParams params) throws IOException, InterruptedException, ApiException {
+        public Chime send(SendParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/chimes/send", params, "chime", Chime.class);
         }
 
@@ -1389,7 +1389,7 @@ public class Client {
          * @throws ApiException if chime not found (404) or other API errors occur
          */
         public Chime lookup(String chimeId) throws IOException, InterruptedException, ApiException {
-            LookupChimeParams p = new LookupChimeParams();
+            com.inttegro.chimes.LookupParams p = new com.inttegro.chimes.LookupParams();
             p.chimeId = chimeId;
             return client.requestResource("/chimes/lookup", p, "chime", Chime.class);
         }
@@ -1406,7 +1406,7 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid parameters (400), unauthorized (401), or validation fails (422)
          */
-        public ScheduledChime schedule(ScheduleChimeParams params) throws IOException, InterruptedException, ApiException {
+        public ScheduledChime schedule(com.inttegro.chimes.ScheduleParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/chimes/schedule", params, "scheduled_chime", ScheduledChime.class);
         }
 
@@ -1422,16 +1422,16 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid parameters (400), unauthorized (401), or validation fails (422)
          */
-        public BroadcastDetail broadcast(BroadcastChimeParams params) throws IOException, InterruptedException, ApiException {
+        public BroadcastDetail broadcast(BroadcastParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/chimes/broadcast", params, "broadcast", BroadcastDetail.class);
         }
 
-        public ChimePage page(PageChimesParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/chimes/page", params, "page", ChimePage.class);
+        public com.inttegro.chimes.Page page(com.inttegro.chimes.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/chimes/page", params, "page", com.inttegro.chimes.Page.class);
         }
 
-        public ChimeSettings settings() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/chimes/settings", Map.of(), "settings", ChimeSettings.class);
+        public com.inttegro.chimes.Settings settings() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/chimes/settings", Map.of(), "settings", com.inttegro.chimes.Settings.class);
         }
     }
 
@@ -1530,8 +1530,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid parameters or delivery fails
          */
-        public OtpTransaction initiate(InitiateOtpParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/otp/initiate", params, "transaction", OtpTransaction.class);
+        public Transaction initiate(InitiateParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/otp/initiate", params, "transaction", Transaction.class);
         }
 
         /**
@@ -1546,8 +1546,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if session invalid, code incorrect, or maximum attempts exceeded
          */
-        public OtpVerification verify(VerifyOtpParams params) throws IOException, InterruptedException, ApiException {
-            return client.request("POST", "/otp/verify", params, OtpVerification.class);
+        public com.inttegro.otp.Verification verify(com.inttegro.otp.VerifyParams params) throws IOException, InterruptedException, ApiException {
+            return client.request("POST", "/otp/verify", params, com.inttegro.otp.Verification.class);
         }
 
         /**
@@ -1556,14 +1556,14 @@ public class Client {
          * @param params lookup parameters including the transaction identifier
          * @return the OTP transaction
          */
-        public OtpTransaction lookup(LookupOtpParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/otp/lookup", params, "transaction", OtpTransaction.class);
+        public Transaction lookup(com.inttegro.otp.LookupParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/otp/lookup", params, "transaction", Transaction.class);
         }
 
         /**
          * Backwards-compatible alias for initiate().
          */
-        public OtpTransaction initialize(InitiateOtpParams params) throws IOException, InterruptedException, ApiException {
+        public Transaction initialize(InitiateParams params) throws IOException, InterruptedException, ApiException {
             return initiate(params);
         }
     }
@@ -1588,11 +1588,11 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid payment details or tokenization fails
          */
-        public PaymentMethod tokenize(TokenizePaymentMethodParams params) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod tokenize(TokenizeParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payment_methods/tokenize", params, "payment_method", PaymentMethod.class);
         }
 
-        public PaymentMethod tokenize(TokenizePaymentMethodParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod tokenize(TokenizeParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
             return client.requestResourceWithOptions("/payment_methods/tokenize", params, options, "payment_method", PaymentMethod.class);
         }
 
@@ -1609,15 +1609,15 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if payment method not found or verification cannot be initiated
          */
-        public PaymentMethodVerificationSession verify(String paymentMethodId) throws IOException, InterruptedException, ApiException {
-            VerifyPaymentMethodParams p = new VerifyPaymentMethodParams();
+        public VerificationSession verify(String paymentMethodId) throws IOException, InterruptedException, ApiException {
+            com.inttegro.paymentmethods.VerifyParams p = new com.inttegro.paymentmethods.VerifyParams();
             p.paymentMethodId = paymentMethodId;
             p.requestMeta = stablePaymentMethodRequestMeta("verify", paymentMethodId);
             return verify(p);
         }
 
-        public PaymentMethodVerificationSession verify(VerifyPaymentMethodParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payment_methods/verify", params, "verification", PaymentMethodVerificationSession.class);
+        public VerificationSession verify(com.inttegro.paymentmethods.VerifyParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payment_methods/verify", params, "verification", VerificationSession.class);
         }
 
         /**
@@ -1633,7 +1633,7 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if token invalid, session expired, or maximum attempts exceeded
          */
-        public PaymentMethod confirmVerification(ConfirmPaymentMethodVerificationParams params) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod confirmVerification(ConfirmVerificationParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payment_methods/confirm_verification", params, "payment_method", PaymentMethod.class);
         }
 
@@ -1650,52 +1650,52 @@ public class Client {
          * @throws ApiException if payment method not found (404)
          */
         public PaymentMethod lookup(String paymentMethodId) throws IOException, InterruptedException, ApiException {
-            LookupPaymentMethodParams p = new LookupPaymentMethodParams();
+            com.inttegro.paymentmethods.LookupParams p = new com.inttegro.paymentmethods.LookupParams();
             p.paymentMethodId = paymentMethodId;
             return client.requestResource("/payment_methods/lookup", p, "payment_method", PaymentMethod.class);
         }
 
-        public PaymentMethodPage page(PagePaymentMethodsParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payment_methods/page", params, "page", PaymentMethodPage.class);
+        public com.inttegro.paymentmethods.Page page(com.inttegro.paymentmethods.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payment_methods/page", params, "page", com.inttegro.paymentmethods.Page.class);
         }
 
-        public PaymentMethod update(UpdatePaymentMethodParams params) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod update(com.inttegro.paymentmethods.UpdateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payment_methods/update", params, "payment_method", PaymentMethod.class);
         }
 
-        public PaymentMethod update(UpdatePaymentMethodParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod update(com.inttegro.paymentmethods.UpdateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
             return client.requestResourceWithOptions("/payment_methods/update", params, options, "payment_method", PaymentMethod.class);
         }
 
         public PaymentMethod activate(String paymentMethodId) throws IOException, InterruptedException, ApiException {
-            return activate(PaymentMethodActionParams.builder().paymentMethodId(paymentMethodId).build());
+            return activate(com.inttegro.paymentmethods.ActionParams.builder().paymentMethodId(paymentMethodId).build());
         }
 
-        public PaymentMethod activate(PaymentMethodActionParams params) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod activate(com.inttegro.paymentmethods.ActionParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payment_methods/activate", params, "payment_method", PaymentMethod.class);
         }
 
         public PaymentMethod disactivate(String paymentMethodId) throws IOException, InterruptedException, ApiException {
-            return disactivate(PaymentMethodActionParams.builder().paymentMethodId(paymentMethodId).build());
+            return disactivate(com.inttegro.paymentmethods.ActionParams.builder().paymentMethodId(paymentMethodId).build());
         }
 
-        public PaymentMethod disactivate(PaymentMethodActionParams params) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod disactivate(com.inttegro.paymentmethods.ActionParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payment_methods/disactivate", params, "payment_method", PaymentMethod.class);
         }
 
         public PaymentMethod archive(String paymentMethodId) throws IOException, InterruptedException, ApiException {
-            return archive(PaymentMethodActionParams.builder().paymentMethodId(paymentMethodId).build());
+            return archive(com.inttegro.paymentmethods.ActionParams.builder().paymentMethodId(paymentMethodId).build());
         }
 
-        public PaymentMethod archive(PaymentMethodActionParams params) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod archive(com.inttegro.paymentmethods.ActionParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payment_methods/archive", params, "payment_method", PaymentMethod.class);
         }
 
         public PaymentMethod unarchive(String paymentMethodId) throws IOException, InterruptedException, ApiException {
-            return unarchive(PaymentMethodActionParams.builder().paymentMethodId(paymentMethodId).build());
+            return unarchive(com.inttegro.paymentmethods.ActionParams.builder().paymentMethodId(paymentMethodId).build());
         }
 
-        public PaymentMethod unarchive(PaymentMethodActionParams params) throws IOException, InterruptedException, ApiException {
+        public PaymentMethod unarchive(com.inttegro.paymentmethods.ActionParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payment_methods/unarchive", params, "payment_method", PaymentMethod.class);
         }
 
@@ -1712,15 +1712,15 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if payment method not found (404) or cannot be deleted
          */
-        public PaymentMethodDeletion delete(String paymentMethodId) throws IOException, InterruptedException, ApiException {
-            DeletePaymentMethodParams p = new DeletePaymentMethodParams();
+        public Deletion delete(String paymentMethodId) throws IOException, InterruptedException, ApiException {
+            DeleteParams p = new DeleteParams();
             p.paymentMethodId = paymentMethodId;
             p.requestMeta = stablePaymentMethodRequestMeta("delete", paymentMethodId);
             return delete(p);
         }
 
-        public PaymentMethodDeletion delete(DeletePaymentMethodParams params) throws IOException, InterruptedException, ApiException {
-            return client.request("POST", "/payment_methods/delete", params, PaymentMethodDeletion.class);
+        public Deletion delete(DeleteParams params) throws IOException, InterruptedException, ApiException {
+            return client.request("POST", "/payment_methods/delete", params, Deletion.class);
         }
 
         /**
@@ -1734,8 +1734,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401)
          */
-        public PaymentMethodSettings settings() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payment_methods/settings", new HashMap<>(), "settings", PaymentMethodSettings.class);
+        public com.inttegro.paymentmethods.Settings settings() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payment_methods/settings", new HashMap<>(), "settings", com.inttegro.paymentmethods.Settings.class);
         }
 
         private static RequestMeta stablePaymentMethodRequestMeta(String action, String paymentMethodId) {
@@ -1762,10 +1762,10 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid account IDs, unsupported currencies, or accounts not compatible with currencies
          */
-        public PayoutSettingsMutation setDestinations(PayoutDestinations destinations) throws IOException, InterruptedException, ApiException {
+        public SettingsMutation setDestinations(Destinations destinations) throws IOException, InterruptedException, ApiException {
             Map<String, Object> body = new HashMap<>();
             body.put("destinations", destinations);
-            return client.requestResource("/payouts/set_destinations", body, "settings", PayoutSettingsMutation.class);
+            return client.requestResource("/payouts/set_destinations", body, "settings", SettingsMutation.class);
         }
 
 		/**
@@ -1781,8 +1781,8 @@ public class Client {
 		 * @throws InterruptedException if the request is interrupted
 		 * @throws ApiException if the request is rejected by the API
 		 */
-        public PayoutSettingsMutation setLimits(SetPayoutLimitsRequest request) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payouts/set_limits", request, "settings", PayoutSettingsMutation.class);
+        public SettingsMutation setLimits(SetLimitsRequest request) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/set_limits", request, "settings", SettingsMutation.class);
         }
 
 		/**
@@ -1798,8 +1798,8 @@ public class Client {
 		 * @throws InterruptedException if the request is interrupted
 		 * @throws ApiException if the request is rejected by the API
 		 */
-        public PayoutSettingsMutation setBTAgingSpec(SetPayoutBTAgingSpecRequest request) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payouts/set_bt_aging_spec", request, "settings", PayoutSettingsMutation.class);
+        public SettingsMutation setBTAgingSpec(SetBTAgingSpecRequest request) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/set_bt_aging_spec", request, "settings", SettingsMutation.class);
         }
 
         /**
@@ -1813,8 +1813,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401)
          */
-        public PayoutSettingsLookup settings() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payouts/settings", new HashMap<>(), "settings", PayoutSettingsLookup.class);
+        public SettingsLookup settings() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/settings", new HashMap<>(), "settings", SettingsLookup.class);
         }
 
         /**
@@ -1829,12 +1829,12 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401) or already in manual mode
          */
-        public PayoutSettingsMutation disableAutomatic() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payouts/disable", new HashMap<>(), "settings", PayoutSettingsMutation.class);
+        public SettingsMutation disableAutomatic() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/disable", new HashMap<>(), "settings", SettingsMutation.class);
         }
 
-        public PayoutSettingsMutation enableAutomatic() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payouts/enable", new HashMap<>(), "settings", PayoutSettingsMutation.class);
+        public SettingsMutation enableAutomatic() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/enable", new HashMap<>(), "settings", SettingsMutation.class);
         }
 
         /**
@@ -1849,8 +1849,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401) or FX not supported for your account
          */
-        public PayoutSettingsMutation enableFX() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payouts/enable_fx", new HashMap<>(), "settings", PayoutSettingsMutation.class);
+        public SettingsMutation enableFX() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/enable_fx", new HashMap<>(), "settings", SettingsMutation.class);
         }
 
         /**
@@ -1865,8 +1865,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401)
          */
-        public PayoutSettingsMutation disableFX() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payouts/disable_fx", new HashMap<>(), "settings", PayoutSettingsMutation.class);
+        public SettingsMutation disableFX() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/disable_fx", new HashMap<>(), "settings", SettingsMutation.class);
         }
 
         /**
@@ -1882,8 +1882,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid pagination parameters (400) or unauthorized (401)
          */
-        public PayoutPage page(PayoutPageParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/payouts/page", params, "page", PayoutPage.class);
+        public com.inttegro.payouts.Page page(com.inttegro.payouts.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/payouts/page", params, "page", com.inttegro.payouts.Page.class);
         }
 
         public ResourceSearchPage search(ResourceSearchRequest request) throws IOException, InterruptedException, ApiException {
@@ -1891,14 +1891,14 @@ public class Client {
         }
 
         public Payout lookup(String payoutId) throws IOException, InterruptedException, ApiException {
-            return lookup(LookupPayoutParams.builder().payoutId(payoutId).build());
+            return lookup(com.inttegro.payouts.LookupParams.builder().payoutId(payoutId).build());
         }
 
-        public Payout lookup(LookupPayoutParams params) throws IOException, InterruptedException, ApiException {
+        public Payout lookup(com.inttegro.payouts.LookupParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payouts/lookup", params, "payout", Payout.class);
         }
 
-        public Payout schedule(SchedulePayoutParams params) throws IOException, InterruptedException, ApiException {
+        public Payout schedule(com.inttegro.payouts.ScheduleParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/payouts/schedule", params, "payout", Payout.class);
         }
 
@@ -1915,7 +1915,7 @@ public class Client {
          * @throws ApiException if payout cannot be canceled or request is invalid
          */
         public Payout cancel(String payoutId) throws IOException, InterruptedException, ApiException {
-            CancelPayoutParams p = new CancelPayoutParams();
+            com.inttegro.payouts.CancelParams p = new com.inttegro.payouts.CancelParams();
             p.payoutId = payoutId;
             return client.requestResource("/payouts/cancel", p, "payout", Payout.class);
         }
@@ -1948,12 +1948,12 @@ public class Client {
             return client.requestResource("/balance_transactions/page", normalized, "page", BalanceTransactionPage.class);
         }
 
-        public BalanceTransaction lookup(String transactionId) throws IOException, InterruptedException, ApiException {
+        public com.inttegro.balances.BalanceTransaction lookup(String transactionId) throws IOException, InterruptedException, ApiException {
             return lookup(BalanceTransactionLookupParams.builder().transactionId(transactionId).build());
         }
 
-        public BalanceTransaction lookup(BalanceTransactionLookupParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/balance_transactions/lookup", params, "transaction", BalanceTransaction.class);
+        public com.inttegro.balances.BalanceTransaction lookup(BalanceTransactionLookupParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/balance_transactions/lookup", params, "transaction", com.inttegro.balances.BalanceTransaction.class);
         }
     }
 
@@ -1972,8 +1972,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401)
          */
-        public BalanceSnapshot get() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/balances", new HashMap<>(), "balances", BalanceSnapshot.class);
+        public Snapshot get() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/balances", new HashMap<>(), "balances", Snapshot.class);
         }
     }
 
@@ -1998,7 +1998,7 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid account details (400, 422) or unauthorized (401)
          */
-        public FinancialAccount create(FinancialAccountCreateParams params) throws IOException, InterruptedException, ApiException {
+        public FinancialAccount create(com.inttegro.financialaccounts.CreateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/financial_accounts/create", params, "account", FinancialAccount.class);
         }
 
@@ -2021,7 +2021,7 @@ public class Client {
         }
 
         public FinancialAccount reconnect(String accountId) throws IOException, InterruptedException, ApiException {
-            FinancialAccountLookupParams params = FinancialAccountLookupParams.builder().accountId(accountId).build();
+            com.inttegro.financialaccounts.LookupParams params = com.inttegro.financialaccounts.LookupParams.builder().accountId(accountId).build();
             return client.requestResource("/financial_accounts/reconnect", params, "account", FinancialAccount.class);
         }
 
@@ -2037,7 +2037,7 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if account cannot be connected, invalid authorization, or unauthorized (401)
          */
-        public FinancialAccount connect(FinancialAccountCreateParams params) throws IOException, InterruptedException, ApiException {
+        public FinancialAccount connect(com.inttegro.financialaccounts.CreateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/financial_accounts/connect", params, "account", FinancialAccount.class);
         }
 
@@ -2050,8 +2050,8 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401) or validation failed (422)
          */
-        public FinancialAccountsPage page(PageFinancialAccountsParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/financial_accounts/page", params, "page", FinancialAccountsPage.class);
+        public com.inttegro.financialaccounts.Page page(com.inttegro.financialaccounts.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/financial_accounts/page", params, "page", com.inttegro.financialaccounts.Page.class);
         }
 
         public ResourceSearchPage search(ResourceSearchRequest request) throws IOException, InterruptedException, ApiException {
@@ -2069,39 +2069,39 @@ public class Client {
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid parameters (422) or unauthorized (401)
          */
-        public FinancialAccount update(FinancialAccountUpdateParams params) throws IOException, InterruptedException, ApiException {
+        public FinancialAccount update(com.inttegro.financialaccounts.UpdateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/financial_accounts/update", params, "account", FinancialAccount.class);
         }
 
         /**
          * Enables push configuration for payouts (POST /financial_accounts/enable_push).
          */
-        public FinancialAccount enablePush(FinancialAccountToggleParams params) throws IOException, InterruptedException, ApiException {
+        public FinancialAccount enablePush(ToggleParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/financial_accounts/enable_push", params, "account", FinancialAccount.class);
         }
 
         /**
          * Disables push configuration for payouts (POST /financial_accounts/disable_push).
          */
-        public FinancialAccount disablePush(FinancialAccountToggleParams params) throws IOException, InterruptedException, ApiException {
+        public FinancialAccount disablePush(ToggleParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/financial_accounts/disable_push", params, "account", FinancialAccount.class);
         }
 
         /**
          * Enables pull configuration for charges (POST /financial_accounts/enable_pull).
          */
-        public FinancialAccount enablePull(FinancialAccountToggleParams params) throws IOException, InterruptedException, ApiException {
+        public FinancialAccount enablePull(ToggleParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/financial_accounts/enable_pull", params, "account", FinancialAccount.class);
         }
 
         /**
          * Disables pull configuration for charges (POST /financial_accounts/disable_pull).
          */
-        public FinancialAccount disablePull(FinancialAccountToggleParams params) throws IOException, InterruptedException, ApiException {
+        public FinancialAccount disablePull(ToggleParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/financial_accounts/disable_pull", params, "account", FinancialAccount.class);
         }
 
-        public FinancialAccount disconnect(FinancialAccountToggleParams params) throws IOException, InterruptedException, ApiException {
+        public FinancialAccount disconnect(ToggleParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/financial_accounts/disconnect", params, "account", FinancialAccount.class);
         }
     }
@@ -2113,22 +2113,22 @@ public class Client {
             this.client = client;
         }
 
-        public Customer create(CreateCustomerParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/customers/create", params, "customer", Customer.class);
+        public com.inttegro.customers.Customer create(com.inttegro.customers.CreateParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/customers/create", params, "customer", com.inttegro.customers.Customer.class);
         }
 
-        public Customer lookup(String customerId) throws IOException, InterruptedException, ApiException {
-            LookupCustomerParams p = new LookupCustomerParams();
+        public com.inttegro.customers.Customer lookup(String customerId) throws IOException, InterruptedException, ApiException {
+            com.inttegro.customers.LookupParams p = new com.inttegro.customers.LookupParams();
             p.customerId = customerId;
-            return client.requestResource("/customers/lookup", p, "customer", Customer.class);
+            return client.requestResource("/customers/lookup", p, "customer", com.inttegro.customers.Customer.class);
         }
 
-        public Customer update(UpdateCustomerParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/customers/update", params, "customer", Customer.class);
+        public com.inttegro.customers.Customer update(com.inttegro.customers.UpdateParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/customers/update", params, "customer", com.inttegro.customers.Customer.class);
         }
 
-        public CustomersPage page(PageCustomersParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/customers/page", params, "page", CustomersPage.class);
+        public com.inttegro.customers.Page page(com.inttegro.customers.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/customers/page", params, "page", com.inttegro.customers.Page.class);
         }
 
         public ResourceSearchPage search(ResourceSearchRequest request) throws IOException, InterruptedException, ApiException {
@@ -2143,49 +2143,49 @@ public class Client {
             this.client = client;
         }
 
-        public Product create(CreateProductParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/products/create", params, "product", Product.class);
+        public com.inttegro.products.Product create(com.inttegro.products.CreateParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/products/create", params, "product", com.inttegro.products.Product.class);
         }
 
-        public ProductDefaultUnitPrice addPrice(AddProductPriceParams params) throws IOException, InterruptedException, ApiException {
+        public DefaultUnitPrice addPrice(AddPriceParams params) throws IOException, InterruptedException, ApiException {
             params.validate();
-            return client.requestResource("/products/add_price", params, "price", ProductDefaultUnitPrice.class);
+            return client.requestResource("/products/add_price", params, "price", DefaultUnitPrice.class);
         }
 
-        public Product setDefaultUnitPrice(SetDefaultUnitPriceParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/products/set_default_unit_price", params, "product", Product.class);
+        public com.inttegro.products.Product setDefaultUnitPrice(SetDefaultUnitPriceParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/products/set_default_unit_price", params, "product", com.inttegro.products.Product.class);
         }
 
-        public Product lookup(String productId) throws IOException, InterruptedException, ApiException {
-            LookupProductParams p = new LookupProductParams();
+        public com.inttegro.products.Product lookup(String productId) throws IOException, InterruptedException, ApiException {
+            com.inttegro.products.LookupParams p = new com.inttegro.products.LookupParams();
             p.productId = productId;
-            return client.requestResource("/products/lookup", p, "product", Product.class);
+            return client.requestResource("/products/lookup", p, "product", com.inttegro.products.Product.class);
         }
 
-        public Product update(UpdateProductParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/products/update", params, "product", Product.class);
+        public com.inttegro.products.Product update(com.inttegro.products.UpdateParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/products/update", params, "product", com.inttegro.products.Product.class);
         }
 
-        public Product publish(String productId) throws IOException, InterruptedException, ApiException {
-            ProductActionParams p = new ProductActionParams();
+        public com.inttegro.products.Product publish(String productId) throws IOException, InterruptedException, ApiException {
+            com.inttegro.products.ActionParams p = new com.inttegro.products.ActionParams();
             p.productId = productId;
-            return client.requestResource("/products/publish", p, "product", Product.class);
+            return client.requestResource("/products/publish", p, "product", com.inttegro.products.Product.class);
         }
 
-        public Product unpublish(String productId) throws IOException, InterruptedException, ApiException {
-            ProductActionParams p = new ProductActionParams();
+        public com.inttegro.products.Product unpublish(String productId) throws IOException, InterruptedException, ApiException {
+            com.inttegro.products.ActionParams p = new com.inttegro.products.ActionParams();
             p.productId = productId;
-            return client.requestResource("/products/unpublish", p, "product", Product.class);
+            return client.requestResource("/products/unpublish", p, "product", com.inttegro.products.Product.class);
         }
 
-        public Product archive(String productId) throws IOException, InterruptedException, ApiException {
-            ProductActionParams p = new ProductActionParams();
+        public com.inttegro.products.Product archive(String productId) throws IOException, InterruptedException, ApiException {
+            com.inttegro.products.ActionParams p = new com.inttegro.products.ActionParams();
             p.productId = productId;
-            return client.requestResource("/products/archive", p, "product", Product.class);
+            return client.requestResource("/products/archive", p, "product", com.inttegro.products.Product.class);
         }
 
-        public ProductPage page(PageProductsParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/products/page", params, "page", ProductPage.class);
+        public com.inttegro.products.Page page(com.inttegro.products.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/products/page", params, "page", com.inttegro.products.Page.class);
         }
 
         public ResourceSearchPage search(ResourceSearchRequest request) throws IOException, InterruptedException, ApiException {
@@ -2206,41 +2206,41 @@ public class Client {
         }
 
         public CatalogPrice lookup(String priceId) throws IOException, InterruptedException, ApiException {
-            LookupPriceParams p = new LookupPriceParams();
+            com.inttegro.prices.LookupParams p = new com.inttegro.prices.LookupParams();
             p.priceId = priceId;
             return client.requestResource("/prices/lookup", p, "price", CatalogPrice.class);
         }
 
-        public CatalogPrice update(UpdatePriceParams params) throws IOException, InterruptedException, ApiException {
+        public CatalogPrice update(com.inttegro.prices.UpdateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/prices/update", params, "price", CatalogPrice.class);
         }
 
         public CatalogPrice activate(String priceId) throws IOException, InterruptedException, ApiException {
-            return activate(PriceActionParams.builder().priceId(priceId).build());
+            return activate(com.inttegro.prices.ActionParams.builder().priceId(priceId).build());
         }
 
-        public CatalogPrice activate(PriceActionParams params) throws IOException, InterruptedException, ApiException {
+        public CatalogPrice activate(com.inttegro.prices.ActionParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/prices/activate", params, "price", CatalogPrice.class);
         }
 
         public CatalogPrice deactivate(String priceId) throws IOException, InterruptedException, ApiException {
-            return deactivate(PriceActionParams.builder().priceId(priceId).build());
+            return deactivate(com.inttegro.prices.ActionParams.builder().priceId(priceId).build());
         }
 
-        public CatalogPrice deactivate(PriceActionParams params) throws IOException, InterruptedException, ApiException {
+        public CatalogPrice deactivate(com.inttegro.prices.ActionParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/prices/deactivate", params, "price", CatalogPrice.class);
         }
 
         public CatalogPrice archive(String priceId) throws IOException, InterruptedException, ApiException {
-            return archive(PriceActionParams.builder().priceId(priceId).build());
+            return archive(com.inttegro.prices.ActionParams.builder().priceId(priceId).build());
         }
 
-        public CatalogPrice archive(PriceActionParams params) throws IOException, InterruptedException, ApiException {
+        public CatalogPrice archive(com.inttegro.prices.ActionParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/prices/archive", params, "price", CatalogPrice.class);
         }
 
-        public PricePage page(PagePricesParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/prices/page", params, "page", PricePage.class);
+        public com.inttegro.prices.Page page(com.inttegro.prices.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/prices/page", params, "page", com.inttegro.prices.Page.class);
         }
     }
 
@@ -2367,7 +2367,7 @@ public class Client {
         public AppsClient(Client client) { this.client = client; }
 
         /** Creates a Inttegro application. */
-        public App create(CreateAppParams params) throws IOException, InterruptedException, ApiException {
+        public App create(com.inttegro.apps.CreateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/apps/create", params, "app", App.class);
         }
 
@@ -2377,16 +2377,16 @@ public class Client {
         }
 
         /** Retrieves the authenticated application's payment and payout capabilities. */
-        public AppCapabilities capabilities() throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/apps/capabilities", Map.of(), "capabilities", AppCapabilities.class);
+        public com.inttegro.apps.Capabilities capabilities() throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/apps/capabilities", Map.of(), "capabilities", com.inttegro.apps.Capabilities.class);
         }
 
         /** Updates one or more attributes of the configured API key's application. */
-        public App update(UpdateAppParams params) throws IOException, InterruptedException, ApiException {
+        public App update(com.inttegro.apps.UpdateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/apps/update", params, "app", App.class);
         }
 
-        public App update(UpdateAppParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
+        public App update(com.inttegro.apps.UpdateParams params, RequestOptions options) throws IOException, InterruptedException, ApiException {
             return client.requestResourceWithOptions("/apps/update", params, options, "app", App.class);
         }
     }
@@ -2397,15 +2397,15 @@ public class Client {
 
         /** Retrieves the latest active children-policy version. */
         public ChildrenPolicy lookup() throws IOException, InterruptedException, ApiException {
-            return lookup(LookupChildrenPolicyParams.builder().build());
+            return lookup(com.inttegro.childrenpolicies.LookupParams.builder().build());
         }
 
         /** Retrieves an exact children-policy version. */
         public ChildrenPolicy lookup(long version) throws IOException, InterruptedException, ApiException {
-            return lookup(LookupChildrenPolicyParams.builder().version(version).build());
+            return lookup(com.inttegro.childrenpolicies.LookupParams.builder().version(version).build());
         }
 
-        public ChildrenPolicy lookup(LookupChildrenPolicyParams params)
+        public ChildrenPolicy lookup(com.inttegro.childrenpolicies.LookupParams params)
                 throws IOException, InterruptedException, ApiException {
             if (params == null) {
                 throw new IllegalArgumentException("params are required");
@@ -2422,13 +2422,13 @@ public class Client {
         }
 
         /** Lists immutable children-policy versions, newest first. */
-        public ChildrenPolicyPage page(PageChildrenPoliciesParams params)
+        public com.inttegro.childrenpolicies.Page page(com.inttegro.childrenpolicies.PageParams params)
                 throws IOException, InterruptedException, ApiException {
             return client.requestResource(
                     "/children_policies/page",
                     params,
                     "page",
-                    ChildrenPolicyPage.class
+                    com.inttegro.childrenpolicies.Page.class
             );
         }
     }
@@ -2437,7 +2437,7 @@ public class Client {
         private final Client client;
         public OperatingPoliciesClient(Client client) { this.client = client; }
 
-        public OperatingPolicy create(CreateOperatingPolicyParams params)
+        public OperatingPolicy create(com.inttegro.operatingpolicies.CreateParams params)
                 throws IOException, InterruptedException, ApiException {
             return client.requestResource(
                     "/operating_policies/create",
@@ -2449,7 +2449,7 @@ public class Client {
 
         public OperatingPolicy lookup(String operatingPolicyId)
                 throws IOException, InterruptedException, ApiException {
-            return lookup(LookupOperatingPolicyParams.builder()
+            return lookup(com.inttegro.operatingpolicies.LookupParams.builder()
                     .operatingPolicyId(operatingPolicyId)
                     .build());
         }
@@ -2457,13 +2457,13 @@ public class Client {
         /** Retrieves an exact immutable version of an operating policy. */
         public OperatingPolicy lookup(String operatingPolicyId, long version)
                 throws IOException, InterruptedException, ApiException {
-            return lookup(LookupOperatingPolicyParams.builder()
+            return lookup(com.inttegro.operatingpolicies.LookupParams.builder()
                     .operatingPolicyId(operatingPolicyId)
                     .version(version)
                     .build());
         }
 
-        public OperatingPolicy lookup(LookupOperatingPolicyParams params)
+        public OperatingPolicy lookup(com.inttegro.operatingpolicies.LookupParams params)
                 throws IOException, InterruptedException, ApiException {
             validateOperatingPolicyId(params == null ? null : params.operatingPolicyId);
             if (params.version != null && params.version < 1) {
@@ -2478,14 +2478,14 @@ public class Client {
         }
 
         /** Lists immutable versions of one operating policy, newest first. */
-        public OperatingPolicyPage page(PageOperatingPoliciesParams params)
+        public com.inttegro.operatingpolicies.Page page(com.inttegro.operatingpolicies.PageParams params)
                 throws IOException, InterruptedException, ApiException {
             validateOperatingPolicyId(params == null ? null : params.operatingPolicyId);
             return client.requestResource(
                     "/operating_policies/page",
                     params,
                     "page",
-                    OperatingPolicyPage.class
+                    com.inttegro.operatingpolicies.Page.class
             );
         }
 
@@ -2495,7 +2495,7 @@ public class Client {
             }
         }
 
-        public OperatingPolicy update(UpdateOperatingPolicyParams params)
+        public OperatingPolicy update(com.inttegro.operatingpolicies.UpdateParams params)
                 throws IOException, InterruptedException, ApiException {
             return client.requestResource(
                     "/operating_policies/update",
@@ -2510,40 +2510,40 @@ public class Client {
         private final Client client;
         public KeysClient(Client client) { this.client = client; }
 
-        public GeneratedSecretKey generate(GenerateSecretKeyParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/keys/generate", params, "key", GeneratedSecretKey.class);
+        public Generated generate(GenerateParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/keys/generate", params, "key", Generated.class);
         }
 
         public SecretKey lookup(String secretKeyId) throws IOException, InterruptedException, ApiException {
-            return lookup(LookupSecretKeyParams.builder().secretKeyId(secretKeyId).build());
+            return lookup(com.inttegro.keys.LookupParams.builder().secretKeyId(secretKeyId).build());
         }
 
-        public SecretKey lookup(LookupSecretKeyParams params) throws IOException, InterruptedException, ApiException {
+        public SecretKey lookup(com.inttegro.keys.LookupParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/keys/lookup", params, "key", SecretKey.class);
         }
 
-        public SecretKeyPage page(PageSecretKeysParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/keys/page", params, "page", SecretKeyPage.class);
+        public com.inttegro.keys.Page page(com.inttegro.keys.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/keys/page", params, "page", com.inttegro.keys.Page.class);
         }
 
-        public SecretKey update(UpdateSecretKeyParams params) throws IOException, InterruptedException, ApiException {
+        public SecretKey update(com.inttegro.keys.UpdateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/keys/update", params, "key", SecretKey.class);
         }
 
         public SecretKey destroy(String secretKeyId) throws IOException, InterruptedException, ApiException {
-            return destroy(DestroySecretKeyParams.builder().secretKeyId(secretKeyId).build());
+            return destroy(DestroyParams.builder().secretKeyId(secretKeyId).build());
         }
 
-        public SecretKey destroy(DestroySecretKeyParams params) throws IOException, InterruptedException, ApiException {
+        public SecretKey destroy(DestroyParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/keys/destroy", params, "key", SecretKey.class);
         }
 
-        public SecretKeyUsage usage(String secretKeyId) throws IOException, InterruptedException, ApiException {
-            return usage(SecretKeyUsageParams.builder().secretKeyId(secretKeyId).build());
+        public com.inttegro.keys.Usage usage(String secretKeyId) throws IOException, InterruptedException, ApiException {
+            return usage(UsageParams.builder().secretKeyId(secretKeyId).build());
         }
 
-        public SecretKeyUsage usage(SecretKeyUsageParams params) throws IOException, InterruptedException, ApiException {
-            return client.request("POST", "/keys/usage", params, SecretKeyUsage.class);
+        public com.inttegro.keys.Usage usage(UsageParams params) throws IOException, InterruptedException, ApiException {
+            return client.request("POST", "/keys/usage", params, com.inttegro.keys.Usage.class);
         }
     }
 
@@ -2551,23 +2551,23 @@ public class Client {
         private final Client client;
         public PurchaseIntentsClient(Client client) { this.client = client; }
 
-        public PurchaseIntent create(CreatePurchaseIntentParams params) throws IOException, InterruptedException, ApiException {
+        public PurchaseIntent create(com.inttegro.purchaseintents.CreateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/purchase_intents/create", params, "purchase_intent", PurchaseIntent.class);
         }
 
         public PurchaseIntent lookup(String id) throws IOException, InterruptedException, ApiException {
-            return lookup(LookupPurchaseIntentParams.builder().id(id).build());
+            return lookup(com.inttegro.purchaseintents.LookupParams.builder().id(id).build());
         }
 
-        public PurchaseIntent lookup(LookupPurchaseIntentParams params) throws IOException, InterruptedException, ApiException {
+        public PurchaseIntent lookup(com.inttegro.purchaseintents.LookupParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/purchase_intents/lookup", params, "purchase_intent", PurchaseIntent.class);
         }
 
-        public PurchaseIntentPage page(PagePurchaseIntentsParams params) throws IOException, InterruptedException, ApiException {
-            return client.requestResource("/purchase_intents/page", params, "page", PurchaseIntentPage.class);
+        public com.inttegro.purchaseintents.Page page(com.inttegro.purchaseintents.PageParams params) throws IOException, InterruptedException, ApiException {
+            return client.requestResource("/purchase_intents/page", params, "page", com.inttegro.purchaseintents.Page.class);
         }
 
-        public PurchaseIntent update(UpdatePurchaseIntentParams params) throws IOException, InterruptedException, ApiException {
+        public PurchaseIntent update(com.inttegro.purchaseintents.UpdateParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/purchase_intents/update", params, "purchase_intent", PurchaseIntent.class);
         }
 
@@ -2580,10 +2580,10 @@ public class Client {
         }
 
         public PurchaseIntent cancel(String id) throws IOException, InterruptedException, ApiException {
-            return cancel(CancelPurchaseIntentParams.builder().id(id).build());
+            return cancel(com.inttegro.purchaseintents.CancelParams.builder().id(id).build());
         }
 
-        public PurchaseIntent cancel(CancelPurchaseIntentParams params) throws IOException, InterruptedException, ApiException {
+        public PurchaseIntent cancel(com.inttegro.purchaseintents.CancelParams params) throws IOException, InterruptedException, ApiException {
             return client.requestResource("/purchase_intents/cancel", params, "purchase_intent", PurchaseIntent.class);
         }
     }
