@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 13.0.1 - 2026-12-09
+
+- Fixed javadoc `{@link}` targets broken by the v13.0.0 type renames so the release publish job can generate docs.
+
 ## 13.0.0 - 2026-12-09
 
 - Breaking: dropped redundant package type prefixes across generated models and params.
