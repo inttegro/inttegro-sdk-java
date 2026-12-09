@@ -1604,7 +1604,7 @@ public class Client {
          * Verified payment methods can be charged without additional confirmation steps.</p>
          *
          * @param paymentMethodId unique identifier of the payment method to verify
-         * @return {@link PaymentMethodVerificationSession} with verification session details
+         * @return {@link com.inttegro.paymentmethods.VerificationSession} with verification session details
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if payment method not found or verification cannot be initiated
@@ -1707,7 +1707,7 @@ public class Client {
          * will continue to completion.</p>
          *
          * @param paymentMethodId unique identifier of the payment method to delete
-         * @return {@link PaymentMethodDeletion} confirming deletion
+         * @return {@link com.inttegro.paymentmethods.Deletion} confirming deletion
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if payment method not found (404) or cannot be deleted
@@ -1729,7 +1729,7 @@ public class Client {
          * <p>Returns configuration for which payment method types are enabled, supported countries and currencies,
          * and any acceptance rules or restrictions.</p>
          *
-         * @return {@link PaymentMethodSettings} with acceptance settings
+         * @return {@link com.inttegro.paymentmethods.Settings} with acceptance settings
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401)
@@ -1757,7 +1757,7 @@ public class Client {
          * should be sent.</p>
          *
          * @param destinations typed supported-currency destination assignments
-         * @return {@link PayoutSettingsMutation} with updated payout settings
+         * @return {@link com.inttegro.payouts.SettingsMutation} with updated payout settings
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid account IDs, unsupported currencies, or accounts not compatible with currencies
@@ -1808,7 +1808,7 @@ public class Client {
          * <p>Returns payout schedule configuration (automatic or manual), destination mappings per currency,
          * FX conversion settings, and any schedule-specific parameters.</p>
          *
-         * @return {@link PayoutSettingsLookup} with payout configuration
+         * @return {@link com.inttegro.payouts.SettingsLookup} with payout configuration
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401)
@@ -1824,7 +1824,7 @@ public class Client {
          * only occur when explicitly triggered by you. Use this when you need full control over when funds
          * are transferred from your balance to your bank accounts.</p>
          *
-         * @return {@link PayoutSettingsMutation} with updated settings showing manual schedule
+         * @return {@link com.inttegro.payouts.SettingsMutation} with updated settings showing manual schedule
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401) or already in manual mode
@@ -1844,7 +1844,7 @@ public class Client {
          * For example, a GHS balance can be paid out to a USD bank account with automatic conversion.
          * Exchange rates are applied at the time of payout execution.</p>
          *
-         * @return {@link PayoutSettingsMutation} with FX enabled in settings
+         * @return {@link com.inttegro.payouts.SettingsMutation} with FX enabled in settings
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401) or FX not supported for your account
@@ -1860,7 +1860,7 @@ public class Client {
          * destination accounts that match the balance currency. Attempting to payout to a mismatched
          * currency account will fail.</p>
          *
-         * @return {@link PayoutSettingsMutation} with FX disabled in settings
+         * @return {@link com.inttegro.payouts.SettingsMutation} with FX disabled in settings
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401)
@@ -1877,7 +1877,7 @@ public class Client {
          * Each payout includes amount, destination, status, and timestamps.</p>
          *
          * @param params pagination parameters including page index and size
-         * @return {@link PayoutPage} containing list of payouts and pagination details
+         * @return {@link com.inttegro.payouts.Page} containing list of payouts and pagination details
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if invalid pagination parameters (400) or unauthorized (401)
@@ -1967,7 +1967,7 @@ public class Client {
         /**
          * Retrieves the current balances snapshot (POST /balances).
          *
-         * @return {@link BalanceSnapshot} containing the current GHS balance breakdown
+         * @return {@link com.inttegro.balances.Snapshot} containing the current GHS balance breakdown
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401)
@@ -2045,7 +2045,7 @@ public class Client {
          * Retrieves a paginated list of financial accounts (POST /financial_accounts/page).
          *
          * @param params pagination parameters
-         * @return {@link FinancialAccountsPage} with page metadata and accounts
+         * @return {@link com.inttegro.financialaccounts.Page} with page metadata and accounts
          * @throws IOException if network communication fails
          * @throws InterruptedException if the request is interrupted
          * @throws ApiException if unauthorized (401) or validation failed (422)
